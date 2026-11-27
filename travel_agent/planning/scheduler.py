@@ -172,7 +172,7 @@ def _initial_seq(ctx: PlanContext, fr: DayFrame, pinned: list[Stop]) -> list[Sto
     want = []
     if "lunch" not in taken and fr.t0 <= 13 * 60 and fr.deadline >= 12 * 60 + 60:
         want.append("lunch")
-    if "dinner" not in taken and fr.t0 <= 19 * 60 + 30 and fr.deadline >= 18 * 60 + 30:
+    if "dinner" not in taken and fr.t0 <= 19 * 60 + 30 and fr.deadline >= 19 * 60 + 30:   # 傍晚就要返程的日子不强留晚餐时段
         want.append("dinner")
     for slot in want:
         ph = _placeholder(fr.date, slot)
@@ -208,6 +208,38 @@ def _try_insert(ctx: PlanContext, fr: DayFrame, seq: list[Stop], s: Stop, base_s
             else:
                 reasons.append(sm.reason)
     return best, best_delta, reasons
+
+
+def _insert_must_over_meals(ctx: PlanContext, frames, seqs, open_dates, s: Stop):
+    """必去地点优先于“预留的吃饭时间”：先去掉当天的占位餐把必去排进去，再把放得回去的占位餐放回去；
+    放不回去的那一餐在该地点上注明“需路上简餐”。只动占位餐，不动具体餐厅和固定项。"""
+    best = None
+    for d in open_dates:
+        phs = [x for x in seqs[d] if x.placeholder]
+        if not phs:
+            continue
+        slim = [x for x in seqs[d] if not x.placeholder]
+        trial, delta, _ = _try_insert(ctx, frames[d], slim, s, 0.0)
+        if trial is None:
+            continue
+        lost = []
+        for ph in phs:
+            opt = None
+            for pos in range(len(trial) + 1):
+                t2 = trial[:pos] + [ph] + trial[pos:]
+                sm = simulate(ctx, frames[d], t2)
+                if sm.ok and (opt is None or sm.score < opt[0]):
+                    opt = (sm.score, t2)
+            if opt:
+                trial = opt[1]
+            else:
+                lost.append(MEAL_CN[ph.meal_slot or "lunch"])
+        if lost:
+            i = trial.index(s)
+            trial[i] = s.model_copy(update={"notes": s.notes + [f"为了排进这个必去地点，当天没有预留{'、'.join(lost)}时间，请在路上简餐"]})
+        if best is None or len(lost) < best[3]:
+            best = (d, delta, trial, len(lost))
+    return best[:3] if best else None
 
 
 def _stop_cost(ctx: PlanContext, s: Stop) -> tuple[float, str]:
@@ -274,6 +306,8 @@ def _build_days(ctx: PlanContext, hotel: Optional[HotelChoice], pinned: dict[str
                 delta -= 45  # 尽量留在原来的日期
             if trial is not None and (best is None or delta < best[1]):
                 best = (d, delta, trial)
+        if best is None and s.priority == "must" and s.category != "restaurant":
+            best = _insert_must_over_meals(ctx, frames, seqs, open_dates, s)
         if best:
             seqs[best[0]] = best[2]
         else:

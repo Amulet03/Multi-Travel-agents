@@ -16,7 +16,7 @@ from travel_agent.storage.db import Store
 PARTS = {"morning": (6 * 60, 12 * 60), "afternoon": (13 * 60, 18 * 60), "evening": (18 * 60, 24 * 60),
          "night": (21 * 60, 24 * 60), "all_day": (0, 24 * 60)}
 PART_CN = {"morning": "上午", "afternoon": "下午", "evening": "晚上", "night": "夜间", "all_day": "全天"}
-MEAL_WINDOWS = {"lunch": (11 * 60, 13 * 60 + 30), "dinner": (17 * 60, 19 * 60 + 30)}   # 允许的开始时间范围
+MEAL_WINDOWS = {"lunch": (11 * 60, 14 * 60), "dinner": (17 * 60, 19 * 60 + 30)}   # 允许的开始时间范围
 MEAL_CN = {"lunch": "午餐", "dinner": "晚餐"}
 DEFAULT_DAY_START, DEFAULT_DAY_END = 9 * 60, 21 * 60 + 30
 RELAXED_DAY_END, RELAXED_MAX_VISITS, RELAXED_WALK_M = 20 * 60, 3, 600

@@ -1,0 +1,70 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	main_router(main_router)
+	load_requirements(load_requirements)
+	parse_notes(parse_notes)
+	evaluate_cities(evaluate_cities)
+	select_city(select_city)
+	prepare_planning(prepare_planning)
+	schedule(schedule)
+	validate(validate)
+	revise(revise)
+	present_draft(present_draft)
+	confirm_draft(confirm_draft)
+	save_itinerary(save_itinerary)
+	discard_draft(discard_draft)
+	apply_feedback(apply_feedback)
+	refresh_facts(refresh_facts)
+	locate_affected(locate_affected)
+	no_change(no_change)
+	local_replan(local_replan)
+	global_check(global_check)
+	widen(widen)
+	present_changes(present_changes)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> main_router;
+	apply_feedback -.-> __end__;
+	apply_feedback -.-> locate_affected;
+	apply_feedback -.-> prepare_planning;
+	confirm_draft -.-> apply_feedback;
+	confirm_draft -.-> discard_draft;
+	confirm_draft -.-> save_itinerary;
+	evaluate_cities -.-> __end__;
+	evaluate_cities -.-> select_city;
+	global_check -.-> present_changes;
+	global_check -.-> widen;
+	load_requirements -.-> __end__;
+	load_requirements -.-> apply_feedback;
+	load_requirements -.-> parse_notes;
+	load_requirements -.-> prepare_planning;
+	load_requirements -.-> refresh_facts;
+	local_replan --> global_check;
+	locate_affected -.-> local_replan;
+	locate_affected -.-> no_change;
+	main_router --> load_requirements;
+	parse_notes --> evaluate_cities;
+	prepare_planning -.-> __end__;
+	prepare_planning -.-> schedule;
+	present_changes -.-> __end__;
+	present_changes -.-> confirm_draft;
+	present_draft --> confirm_draft;
+	refresh_facts -.-> __end__;
+	refresh_facts -.-> locate_affected;
+	revise --> schedule;
+	schedule --> validate;
+	select_city -.-> __end__;
+	select_city -.-> prepare_planning;
+	validate -.-> present_draft;
+	validate -.-> revise;
+	widen --> local_replan;
+	discard_draft --> __end__;
+	no_change --> __end__;
+	save_itinerary --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

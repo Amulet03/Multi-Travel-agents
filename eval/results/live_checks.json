@@ -1,0 +1,674 @@
+{
+ "run_at": "2026-11-27 20:17:42",
+ "note": "真实联网结果；与固定样本测试分开统计",
+ "links": [
+  {
+   "url": "https://www.xiaohongshu.com/explore/6a539bf2000000001101ea3b",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "复盘大同两日游行程，总结了几点优化思路",
+   "body_chars": 1001,
+   "images_listed": 9,
+   "images_downloaded": 9,
+   "has_published_at": true,
+   "elapsed_s": 6.61
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/695181970000000022022b55",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "玩在大同·北京出发周末两日行",
+   "body_chars": 1209,
+   "images_listed": 10,
+   "images_downloaded": 10,
+   "has_published_at": true,
+   "elapsed_s": 3.76
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/6923f4b3000000001e02cee4",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "北京—大同周末游体验帖（上）",
+   "body_chars": 946,
+   "images_listed": 9,
+   "images_downloaded": 9,
+   "has_published_at": true,
+   "elapsed_s": 10.03
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/6a536863000000002103d2e7",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "📍大同亲子游｜暑假3日旅行攻略💙",
+   "body_chars": 1047,
+   "images_listed": 18,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.28
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/6a23f734000000002003b093",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "太原-大同  五天四夜旅游攻略！",
+   "body_chars": 780,
+   "images_listed": 18,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.33
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/6a30213900000000110196cd",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "大同旅游攻略｜美美与共，天下大同",
+   "body_chars": 990,
+   "images_listed": 9,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.26
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/69801bd700000000280217dc",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "广州到山西五天四夜淡季攻略（一、大同篇）",
+   "body_chars": 985,
+   "images_listed": 6,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.34
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/6a224de30000000022029731",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "大同三日｜我们短暂地成为历史的一部分",
+   "body_chars": 806,
+   "images_listed": 15,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.3
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/6a539ec70000000006035c5a",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "大同很好，下次还来",
+   "body_chars": 1001,
+   "images_listed": 18,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.51
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/697ac933000000001a023560",
+   "expected": "valid",
+   "status": "success",
+   "reason": "",
+   "title": "淡季大同三日游之古城Citywalk",
+   "body_chars": 507,
+   "images_listed": 9,
+   "images_downloaded": 0,
+   "has_published_at": true,
+   "elapsed_s": 0.25
+  },
+  {
+   "url": "https://www.xiaohongshu.com/explore/000000000000000000000000",
+   "expected": "invalid",
+   "status": "gone",
+   "reason": "笔记无法浏览（当前笔记暂时无法浏览，代码 300031）：可能已删除、设为私密，或分享链接已过期",
+   "title": "",
+   "body_chars": 0,
+   "images_listed": 0,
+   "images_downloaded": 0,
+   "has_published_at": false,
+   "elapsed_s": 0.19
+  },
+  {
+   "url": "https://xhslink.com/a/abcdefg",
+   "expected": "invalid",
+   "status": "gone",
+   "reason": "链接没有指向任何笔记（短链接无效或已过期）",
+   "title": "",
+   "body_chars": 0,
+   "images_listed": 0,
+   "images_downloaded": 0,
+   "has_published_at": false,
+   "elapsed_s": 0.47
+  }
+ ],
+ "ocr": [
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 1,
+   "status": "ok",
+   "lines": 2,
+   "chars": 9,
+   "mean_score": 0.9758,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 2.05,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 2,
+   "status": "ok",
+   "lines": 128,
+   "chars": 2420,
+   "mean_score": 0.847,
+   "low_conf_lines": 40,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 15.25,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 3,
+   "status": "ok",
+   "lines": 14,
+   "chars": 88,
+   "mean_score": 0.75,
+   "low_conf_lines": 4,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 5.89,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 4,
+   "status": "ok",
+   "lines": 2,
+   "chars": 35,
+   "mean_score": 0.9947,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.74,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 5,
+   "status": "ok",
+   "lines": 7,
+   "chars": 44,
+   "mean_score": 0.7942,
+   "low_conf_lines": 3,
+   "size": [
+    1080,
+    1408
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 1.0,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 6,
+   "status": "ok",
+   "lines": 3,
+   "chars": 31,
+   "mean_score": 0.9892,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.76,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 7,
+   "status": "ok",
+   "lines": 4,
+   "chars": 30,
+   "mean_score": 0.7654,
+   "low_conf_lines": 2,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.78,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 8,
+   "status": "ok",
+   "lines": 4,
+   "chars": 42,
+   "mean_score": 0.7574,
+   "low_conf_lines": 1,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.85,
+   "from_cache": false
+  },
+  {
+   "note": "6a539bf2000000001101ea3b",
+   "image": 9,
+   "status": "ok",
+   "lines": 2,
+   "chars": 21,
+   "mean_score": 0.9981,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.66,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 1,
+   "status": "ok",
+   "lines": 1,
+   "chars": 12,
+   "mean_score": 0.9227,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.59,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 2,
+   "status": "low_quality",
+   "lines": 7,
+   "chars": 27,
+   "mean_score": 0.6006,
+   "low_conf_lines": 4,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 1.09,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 3,
+   "status": "ok",
+   "lines": 2,
+   "chars": 13,
+   "mean_score": 0.9831,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.62,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 4,
+   "status": "ok",
+   "lines": 3,
+   "chars": 15,
+   "mean_score": 0.7868,
+   "low_conf_lines": 1,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.68,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 5,
+   "status": "ok",
+   "lines": 2,
+   "chars": 12,
+   "mean_score": 0.9986,
+   "low_conf_lines": 0,
+   "size": [
+    1440,
+    1080
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.62,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 6,
+   "status": "ok",
+   "lines": 2,
+   "chars": 15,
+   "mean_score": 0.9708,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.63,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 7,
+   "status": "ok",
+   "lines": 3,
+   "chars": 18,
+   "mean_score": 0.7844,
+   "low_conf_lines": 1,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.72,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 8,
+   "status": "ok",
+   "lines": 4,
+   "chars": 24,
+   "mean_score": 0.632,
+   "low_conf_lines": 2,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 1.01,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 9,
+   "status": "ok",
+   "lines": 4,
+   "chars": 16,
+   "mean_score": 0.6256,
+   "low_conf_lines": 2,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.76,
+   "from_cache": false
+  },
+  {
+   "note": "695181970000000022022b55",
+   "image": 10,
+   "status": "ok",
+   "lines": 3,
+   "chars": 25,
+   "mean_score": 0.9851,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.73,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 1,
+   "status": "low_quality",
+   "lines": 3,
+   "chars": 8,
+   "mean_score": 0.1727,
+   "low_conf_lines": 3,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.72,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 2,
+   "status": "low_quality",
+   "lines": 4,
+   "chars": 10,
+   "mean_score": 0.2791,
+   "low_conf_lines": 4,
+   "size": [
+    1080,
+    1440
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.75,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 3,
+   "status": "no_text",
+   "lines": 0,
+   "chars": 0,
+   "mean_score": null,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1920
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.74,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 4,
+   "status": "no_text",
+   "lines": 0,
+   "chars": 0,
+   "mean_score": null,
+   "low_conf_lines": 0,
+   "size": [
+    1440,
+    1080
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.49,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 5,
+   "status": "no_text",
+   "lines": 0,
+   "chars": 0,
+   "mean_score": null,
+   "low_conf_lines": 0,
+   "size": [
+    1920,
+    1080
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.67,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 6,
+   "status": "no_text",
+   "lines": 0,
+   "chars": 0,
+   "mean_score": null,
+   "low_conf_lines": 0,
+   "size": [
+    1080,
+    1920
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.67,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 7,
+   "status": "no_text",
+   "lines": 2,
+   "chars": 3,
+   "mean_score": 0.11,
+   "low_conf_lines": 2,
+   "size": [
+    1440,
+    1080
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.84,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 8,
+   "status": "low_quality",
+   "lines": 5,
+   "chars": 22,
+   "mean_score": 0.2869,
+   "low_conf_lines": 5,
+   "size": [
+    1440,
+    1080
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 1.12,
+   "from_cache": false
+  },
+  {
+   "note": "6923f4b3000000001e02cee4",
+   "image": 9,
+   "status": "no_text",
+   "lines": 1,
+   "chars": 1,
+   "mean_score": 0.1566,
+   "low_conf_lines": 1,
+   "size": [
+    1515,
+    1080
+   ],
+   "slices": 1,
+   "upscaled": 1.0,
+   "elapsed_s": 0.64,
+   "from_cache": false
+  }
+ ],
+ "weather": {
+  "near": {
+   "date": "2026-11-29",
+   "status": "confirmed",
+   "source": "Open-Meteo 预报",
+   "value": {
+    "condition": "阴",
+    "temp_min": -4.2,
+    "temp_max": 7.7,
+    "precip_prob": 0,
+    "wet_parts": []
+   }
+  },
+  "far": {
+   "date": "2027-03-27",
+   "status": "seasonal",
+   "source": "Open-Meteo 历史实况（2026 年同期）",
+   "note": "超出预报范围：这是季节参考，不是该日期的天气预报",
+   "value": {
+    "condition": "季节参考：往年同期一周内 2/7 天有降水",
+    "temp_min": 0.5,
+    "temp_max": 14.6,
+    "precip_prob": null,
+    "wet_parts": []
+   }
+  }
+ },
+ "link_summary": {
+  "valid_links": 10,
+  "success": 10,
+  "partial": 0,
+  "other": {},
+  "invalid_links_classified": {
+   "https://www.xiaohongshu.com/explore/000000000000000000000000": "gone",
+   "https://xhslink.com/a/abcdefg": "gone"
+  }
+ },
+ "ocr_summary": {
+  "images": 28,
+  "by_status": {
+   "ok": 18,
+   "low_quality": 4,
+   "no_text": 6
+  },
+  "mean_elapsed_s_uncached": 1.5
+ }
+}

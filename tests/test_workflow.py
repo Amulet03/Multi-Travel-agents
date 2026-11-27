@@ -283,3 +283,11 @@ def test_trips_and_users_are_isolated(svc, planned):
     assert svc.pending(other) is None and svc.state(other) == {}
     svc.feedback(other, "总预算500元", today=PRE)
     assert effective(svc.ledger(planned).active(), "budget_total").params["amount"] == 3000
+
+
+def test_day_reference_outside_trip_asks_instead_of_recording(svc, planned):
+    res = svc.feedback(planned, "明天下午换室内", today=PRE)              # 出发前一周说“明天”
+    assert res["outcome"]["status"] == "need_clarification" and "不在本次行程" in res["outcome"]["message"]
+    assert not [r for r in svc.ledger(planned).active() if r.kind == "indoor_only"] and svc.itinerary(planned).version == 1
+    res = svc.feedback(planned, "第二天下午换室内", today=PRE)
+    assert res["pending"]["kind"] == "confirm_plan" and effective(svc.ledger(planned).active(), "indoor_only", D2, "afternoon")

@@ -1,0 +1,509 @@
+{
+ "run_at": "2026-11-27 20:23:37",
+ "disclaimer": "固定样本离线评测：自编合成笔记 + 固定演示数据（坐标近似、营业/票价/房价为假设值）。不是真实联网效果，也不是大模型效果。",
+ "ocr_coverage": {
+  "what": "人工标注的地点/菜品价格条目，有多少能在“标题+正文”里逐字找到，对比加上真实 PaddleOCR 文字之后",
+  "sample": "5 篇自编合成笔记（3 篇带文字图片）；标注=demo_data/llm_replay 中人工编写的条目",
+  "rows": [
+   {
+    "note": "demo_datong_route",
+    "gold_places": 7,
+    "in_text_only": 6,
+    "in_text_plus_ocr": 7,
+    "gold_dish_price_items": 0,
+    "dish_in_text_only": 0,
+    "dish_in_text_plus_ocr": 0
+   },
+   {
+    "note": "demo_datong_food",
+    "gold_places": 5,
+    "in_text_only": 2,
+    "in_text_plus_ocr": 5,
+    "gold_dish_price_items": 10,
+    "dish_in_text_only": 2,
+    "dish_in_text_plus_ocr": 10
+   },
+   {
+    "note": "demo_datong_food2",
+    "gold_places": 2,
+    "in_text_only": 2,
+    "in_text_plus_ocr": 2,
+    "gold_dish_price_items": 3,
+    "dish_in_text_only": 3,
+    "dish_in_text_plus_ocr": 3
+   },
+   {
+    "note": "demo_tianjin",
+    "gold_places": 6,
+    "in_text_only": 6,
+    "in_text_plus_ocr": 6,
+    "gold_dish_price_items": 2,
+    "dish_in_text_only": 2,
+    "dish_in_text_plus_ocr": 2
+   },
+   {
+    "note": "demo_luoyang",
+    "gold_places": 5,
+    "in_text_only": 0,
+    "in_text_plus_ocr": 5,
+    "gold_dish_price_items": 1,
+    "dish_in_text_only": 0,
+    "dish_in_text_plus_ocr": 1
+   }
+  ],
+  "total": {
+   "gold": 25,
+   "text": 16,
+   "joint": 25,
+   "dish_gold": 16,
+   "dish_text": 7,
+   "dish_joint": 16
+  }
+ },
+ "planning": {
+  "what": "同一组候选地点和要求下：本系统（Python 排程 + 独立校验 + 有限修订）与无约束基线，都用同一个独立校验器计数",
+  "note": "基线是不含任何约束处理的程序化朴素排法，不是“直接让大模型生成”的结果；后者需要模型密钥，见 run_llm_eval.py（尚未运行）",
+  "rows": [
+   {
+    "id": "S1",
+    "city": "大同",
+    "dates": "2026-12-05~2026-12-06",
+    "requirements": "我不吃辣，总预算3000元，酒店每晚不超过400元",
+    "system": {
+     "hard": 0,
+     "soft": 2,
+     "unknown": 13,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 10,
+     "unscheduled_with_reason": 2,
+     "cost": 2106.1,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 17,
+     "soft": 2,
+     "unknown": 14,
+     "hard_codes": {
+      "transit_gap": 10,
+      "opening_hours": 3,
+      "arrive": 1,
+      "diet": 1,
+      "return_missing": 1,
+      "hotel_price": 1
+     },
+     "cost": 2220.0
+    }
+   },
+   {
+    "id": "S2",
+    "city": "大同",
+    "dates": "2026-12-05~2026-12-06",
+    "requirements": "我不吃辣，总预算1800元",
+    "system": {
+     "hard": 0,
+     "soft": 1,
+     "unknown": 7,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 6,
+     "unscheduled_with_reason": 6,
+     "cost": 1744.7,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 17,
+     "soft": 2,
+     "unknown": 14,
+     "hard_codes": {
+      "transit_gap": 10,
+      "opening_hours": 3,
+      "arrive": 1,
+      "diet": 1,
+      "return_missing": 1,
+      "budget": 1
+     },
+     "cost": 2220.0
+    }
+   },
+   {
+    "id": "S3",
+    "city": "大同",
+    "dates": "2026-12-06~2026-12-07",
+    "requirements": "总预算3000元",
+    "system": {
+     "hard": 0,
+     "soft": 2,
+     "unknown": 12,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 10,
+     "unscheduled_with_reason": 2,
+     "cost": 2106.1,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 15,
+     "soft": 2,
+     "unknown": 13,
+     "hard_codes": {
+      "transit_gap": 10,
+      "opening_hours": 3,
+      "arrive": 1,
+      "return_missing": 1
+     },
+     "cost": 2220.0
+    }
+   },
+   {
+    "id": "S4",
+    "city": "大同",
+    "dates": "2026-12-05~2026-12-05",
+    "requirements": "我不吃辣",
+    "system": {
+     "hard": 0,
+     "soft": 1,
+     "unknown": 3,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 3,
+     "unscheduled_with_reason": 9,
+     "cost": 1285.1,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 20,
+     "soft": 2,
+     "unknown": 11,
+     "hard_codes": {
+      "transit_gap": 11,
+      "opening_hours": 6,
+      "diet": 1,
+      "arrive": 1,
+      "return_missing": 1
+     },
+     "cost": 1700.0
+    }
+   },
+   {
+    "id": "S5",
+    "city": "大同",
+    "dates": "2026-12-05~2026-12-06",
+    "requirements": "每天步行不超过3公里，酒店每晚不超过300元",
+    "system": {
+     "hard": 0,
+     "soft": 1,
+     "unknown": 9,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 7,
+     "unscheduled_with_reason": 5,
+     "cost": 1798.1,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 16,
+     "soft": 2,
+     "unknown": 13,
+     "hard_codes": {
+      "transit_gap": 10,
+      "opening_hours": 3,
+      "arrive": 1,
+      "return_missing": 1,
+      "hotel_price": 1
+     },
+     "cost": 2220.0
+    }
+   },
+   {
+    "id": "S6",
+    "city": "天津",
+    "dates": "2026-12-06~2026-12-07",
+    "requirements": "总预算1500元",
+    "system": {
+     "hard": 0,
+     "soft": 0,
+     "unknown": 6,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 5,
+     "unscheduled_with_reason": 0,
+     "cost": 1186.8,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 5,
+     "soft": 0,
+     "unknown": 5,
+     "hard_codes": {
+      "transit_gap": 3,
+      "opening_hours": 1,
+      "return_missing": 1
+     },
+     "cost": 870.0
+    }
+   },
+   {
+    "id": "S7",
+    "city": "天津",
+    "dates": "2026-12-05~2026-12-05",
+    "requirements": "总预算600元",
+    "system": {
+     "hard": 0,
+     "soft": 0,
+     "unknown": 5,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 4,
+     "unscheduled_with_reason": 1,
+     "cost": 541.0,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 5,
+     "soft": 0,
+     "unknown": 6,
+     "hard_codes": {
+      "transit_gap": 4,
+      "return_missing": 1
+     },
+     "cost": 490.0
+    }
+   },
+   {
+    "id": "S8",
+    "city": "洛阳",
+    "dates": "2026-12-05~2026-12-06",
+    "requirements": "总预算2600元，酒店每晚不超过400元",
+    "system": {
+     "hard": 0,
+     "soft": 2,
+     "unknown": 6,
+     "hard_codes": {},
+     "must_scheduled": "2/2",
+     "places_scheduled": 4,
+     "unscheduled_with_reason": 1,
+     "cost": 2455.8,
+     "elapsed_s": 0.01,
+     "revisions": 0
+    },
+    "naive_baseline": {
+     "hard": 6,
+     "soft": 2,
+     "unknown": 6,
+     "hard_codes": {
+      "transit_gap": 3,
+      "arrive": 1,
+      "opening_hours": 1,
+      "return_missing": 1
+     },
+     "cost": 2210.0
+    }
+   }
+  ],
+  "total_hard_system": 0,
+  "total_hard_baseline": 101
+ },
+ "modification": {
+  "what": "已确认行程（云冈石窟已登记预约）上的多轮自然语言修改；反馈解析走规则路径（未配置真实模型）",
+  "rows": [
+   {
+    "seq": 1,
+    "utterance": "明天下午换室内",
+    "status": "awaiting_confirm",
+    "old_requirements": 3,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": 2,
+    "changed_items_full_replan": 10,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 2,
+    "utterance": "今天累了，少走点",
+    "status": "awaiting_confirm",
+    "old_requirements": 3,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": 2,
+    "changed_items_full_replan": 7,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 3,
+    "utterance": "今晚酒店可以600元",
+    "status": "no_change",
+    "old_requirements": 3,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": null,
+    "changed_items_full_replan": null,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 3,
+    "utterance": "取消今晚的酒店例外",
+    "status": "no_change",
+    "old_requirements": 4,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 1,
+    "expected_retired": 1,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": null,
+    "changed_items_full_replan": null,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 4,
+    "utterance": "预算改成2500",
+    "status": "no_change",
+    "old_requirements": 3,
+    "old_requirements_kept": 2,
+    "retired_by_this_utterance": 1,
+    "expected_retired": 1,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": null,
+    "changed_items_full_replan": null,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 4,
+    "utterance": "明天下午换室内",
+    "status": "awaiting_confirm",
+    "old_requirements": 3,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": 2,
+    "changed_items_full_replan": 10,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 5,
+    "utterance": "不去九龙壁",
+    "status": "awaiting_confirm",
+    "old_requirements": 3,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": 1,
+    "changed_items_full_replan": 8,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 5,
+    "utterance": "今天累了，少走点",
+    "status": "awaiting_confirm",
+    "old_requirements": 4,
+    "old_requirements_kept": 4,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": 1,
+    "changed_items_full_replan": 6,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 5,
+    "utterance": "明天下午换室内",
+    "status": "awaiting_confirm",
+    "old_requirements": 5,
+    "old_requirements_kept": 5,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 0,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": 2,
+    "changed_items_full_replan": 9,
+    "elapsed_s": 0.01
+   },
+   {
+    "seq": 6,
+    "utterance": "明天上午换室内",
+    "status": "conflict",
+    "old_requirements": 3,
+    "old_requirements_kept": 3,
+    "retired_by_this_utterance": 0,
+    "expected_retired": 0,
+    "hard_violations_after": 1,
+    "reservation_kept": true,
+    "return_time_kept": true,
+    "changed_items_local": null,
+    "changed_items_full_replan": null,
+    "elapsed_s": 0.01
+   }
+  ],
+  "summary": {
+   "turns": 10,
+   "unintended_requirement_loss": 0,
+   "turns_with_hard_violation_after": 1,
+   "reservation_kept": "10/10",
+   "return_time_kept": "10/10",
+   "mean_changed_items_local": 1.67,
+   "mean_changed_items_full_replan": 8.33,
+   "mean_elapsed_s": 0.01
+  }
+ },
+ "calls": [
+  {
+   "kind": "llm",
+   "name": "extract_note",
+   "calls": 70,
+   "ok": 70,
+   "total_s": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "kind": "tool",
+   "name": "map.search_poi",
+   "calls": 336,
+   "ok": 336,
+   "total_s": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "kind": "tool",
+   "name": "weather.daily",
+   "calls": 116,
+   "ok": 116,
+   "total_s": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ],
+ "total_elapsed_s": 6.0
+}

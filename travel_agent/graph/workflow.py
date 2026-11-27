@@ -334,11 +334,23 @@ def apply_feedback(state: TravelState) -> dict:
     trip = store.get_trip(trip_id)
     led = Ledger(store, user_id, trip_id)
     names = [p.name for p in store.get_places(trip_id)]
-    fp, path = parse_feedback(text, state["today"], trip["params"].dates(), led.active(), names, state.get("trace_id", ""))
+    if text.strip():
+        fp, path = parse_feedback(text, state["today"], trip["params"].dates(), led.active(), names, state.get("trace_id", ""))
+    else:   # 没有新的话：只按当前有效要求重新检查（例如用户刚在界面上撤销了某条要求）
+        from travel_agent.models import FeedbackParse
+        fp, path, text = FeedbackParse(), "未解析", "按当前要求重新检查"
+    # 单日要求的日期必须落在本次行程内；否则多半是“今天/明天”指代不清，先问清楚，不写入无效日期
+    tdates = trip["params"].dates()
+    off = [o for o in fp.ops if o.scope_date and tdates and o.scope_date not in tdates and o.op != "revoke"]
+    if off:
+        fp.ops = [o for o in fp.ops if o not in off]
+        fp.clarification = (f"你提到的日期（{'、'.join(sorted({o.scope_date for o in off}))}）不在本次行程（{tdates[0]} ~ {tdates[-1]}）内，"
+                            f"“{off[0].content}”是指行程中的哪一天？可以说“第一天/第二天”或具体日期。")
     results = led.apply(fp.ops, origin_text=text)
     touch = sorted({o.scope_date for o in fp.ops if o.scope_date})
     snap = [describe(r) for r in led.active()]
-    msg = "要求更新（" + path + "）：\n" + "\n".join(f"- {r}" for r in results) if results else "没有识别到需要更新的要求。"
+    msg = ("要求更新（" + path + "）：\n" + "\n".join(f"- {r}" for r in results)) if results else (
+        "按当前有效要求重新检查。" if path == "未解析" else "没有识别到需要更新的要求。")
     if fp.summary and "未能结构化" in fp.summary:
         msg += "\n" + fp.summary
     out: dict[str, Any] = {"touch_dates": touch, "req_snapshot": snap, "change_reason": text, "decision": {}, "draft_id": None,

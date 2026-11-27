@@ -1,0 +1,47 @@
+{
+ "labeler": "由 AI 编程助手对照原图逐项读出并录入（2026-11-27）；团队成员尚未复核，建议答辩前由人再核对一遍",
+ "note_url": "https://www.xiaohongshu.com/explore/6a539bf2000000001101ea3b",
+ "image": "思维导图式两日行程图，1080x1440，小字密集",
+ "matching": "去掉空格和标点后做子串匹配（因此冒号、斜杠等分隔符丢失不算错）",
+ "ocr_status": "ok",
+ "by_category": {
+  "place_names": "12/12",
+  "prices": "9/9",
+  "schedule_times": "10/10",
+  "opening_hours": "3/3",
+  "shuttle_info": "4/6"
+ },
+ "missed": {
+  "place_names": [],
+  "prices": [],
+  "schedule_times": [],
+  "opening_hours": [],
+  "shuttle_info": [
+   "75min",
+   "11:00/12:30/13:55"
+  ]
+ },
+ "key_text_recall": "38/40",
+ "info_availability": {
+  "what": "这张图里的地点名与价格（共 21 项）在笔记不同来源中能否逐字找到",
+  "in_title_body_only": 7,
+  "in_title_body_plus_ocr": 21,
+  "total": 21,
+  "only_in_images": [
+   "大同欢庭假日酒店",
+   "大同古城店",
+   "圆觉寺",
+   "何以悬空寺",
+   "浑源古城",
+   "¥321/晚",
+   "¥39/人",
+   "¥50/人",
+   "¥15/人",
+   "¥29/人",
+   "¥30/人",
+   "¥195/双人票",
+   "¥120/人",
+   "¥10/人"
+  ]
+ }
+}
