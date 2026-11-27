@@ -200,3 +200,56 @@ def test_text_only_vs_joint_variants(svc):
     joint, _ = extract_note(note, ocr)
     text_only, _ = extract_note(note, ocr, text_only=True)
     assert {p.name for p in text_only.places} < {p.name for p in joint.places}
+
+
+# ---- 以下用例的 POI 名称与类型取自 2026-11-27 高德真实返回（大同），用来固定真实数据暴露出的匹配问题
+class RealShapedMaps:
+    name, is_real = "amap", True
+    DATA = {
+        ("大同", "善化寺"): [("善化古寺", "风景名胜;风景名胜;寺庙道观"), ("善化寺地面停车场", "交通设施服务;停车场;公共停车场"),
+                         ("善化寺(公交站)", "交通设施服务;公交车站;公交车站相关"), ("善化寺-一念堂", "风景名胜;风景名胜;风景名胜"),
+                         ("善化寺游客服务中心", "生活服务;生活服务场所;生活服务场所")],
+        ("大同", "凯鸽酒楼操场城店"): [("街电(凯鸽酒楼操场城店)", "生活服务;共享设备;充电宝"), ("凯鸽酒楼(大同操场城街店)", "餐饮服务;中餐厅;综合酒楼")],
+        ("大同", "刘姥姥豆面老号"): [("豆面老号刘姥姥(古城店)", "餐饮服务;餐饮相关场所;餐饮相关"), ("豆面老号刘姥姥(迎泽街店)", "餐饮服务;快餐厅;快餐厅"),
+                             ("洗手间(豆面老号刘姥姥)", "公共设施;公共厕所;公共厕所")],
+        ("大同", "净土寺"): [],
+        ("朔州", "净土寺"): [("净土寺", "风景名胜;风景名胜;寺庙道观"), ("净土寺地上停车场", "交通设施服务;停车场;公共停车场")],
+        ("大同", "城墙"): [("大同古城南城墙", "风景名胜;风景名胜相关;旅游景点"), ("大同古城墙", "风景名胜;风景名胜相关;旅游景点")],
+    }
+
+    def __init__(self):
+        self.queries = []
+
+    def search_poi(self, city, keyword, category=None):
+        from travel_agent.models import POI
+        self.queries.append((city, keyword))
+        city_out = {"朔州": "朔州市", "大同": "大同市"}.get(city, city or "")
+        return [POI(poi_id=f"{city}_{n}", name=n, city=city_out, district="平城区", lat=40.0, lng=113.0, type=t, provider="amap")
+                for n, t in self.DATA.get((city, keyword), [])]
+
+
+def _match(name, category, city="大同", branch=None, city_candidates=()):
+    from travel_agent.ingest.places import match_place
+    from travel_agent.models import CandidatePlace
+    from travel_agent.providers.hub import DataHub
+    maps = RealShapedMaps()
+    p = match_place(CandidatePlace(name=name, category=category, city=city, branch=branch, city_candidates=list(city_candidates)), DataHub(maps=maps))
+    return p, maps
+
+
+def test_real_shaped_results_filter_parking_and_chargers(env):
+    p, _ = _match("善化寺", "attraction")
+    assert p.match_status == "matched" and p.poi.name == "善化古寺" and "略有不同" in p.match_note      # 不是停车场/公交站/子地点
+    p, _ = _match("凯鸽酒楼", "restaurant", branch="操场城店")
+    assert p.match_status == "matched" and p.poi.name == "凯鸽酒楼(大同操场城街店)"                   # 不是充电宝网点
+    p, _ = _match("刘姥姥豆面老号", "restaurant")
+    assert p.match_status == "ambiguous" and [c.name for c in p.poi_candidates] == ["豆面老号刘姥姥(古城店)", "豆面老号刘姥姥(迎泽街店)"]
+    p, _ = _match("城墙", "attraction")
+    assert p.match_status == "ambiguous" and len(p.poi_candidates) == 2
+
+
+def test_unknown_city_never_searches_nationwide(env):
+    p, maps = _match("净土寺", "attraction", city=None, city_candidates=["大同", "朔州"])
+    assert p.match_status == "matched" and p.city == "朔州" and [q[0] for q in maps.queries] == ["大同", "朔州"]
+    p, maps = _match("净土寺", "attraction", city=None)
+    assert p.match_status == "unmatched" and maps.queries == [] and "哪个城市" in p.match_note

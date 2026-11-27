@@ -126,13 +126,16 @@ def eval_direct_planning() -> dict:
     from run_offline_eval import PRE, SCENARIOS, count, new_trip
     from travel_agent.service import TripService
     svc, rows = TripService(), []
+    uid = "eval_llm"      # 各场景共用一个用户：同一篇笔记只调用一次模型提取
     for sc in SCENARIOS:
-        trip, uid = new_trip(svc, sc), "eval_" + sc["id"]
+        trip = new_trip(svc, sc, user=uid)
         direct = direct_llm_plan(svc, trip, uid, sc["city"])
         res = svc.plan_city(trip, sc["city"], today=PRE)
         system = svc.store.get_draft(res["outcome"]["draft_id"])["itinerary"]
-        rows.append({"id": sc["id"], "requirements": sc["req"], "direct_llm": count(run_validate(svc.store, svc.hub(), uid, trip, direct)),
-                     "system": count(system.violations)})
+        from travel_agent.memory.requirements import describe as _d
+        rows.append({"id": sc["id"], "requirements": sc["req"], "parsed_requirements": [_d(r) for r in svc.ledger(trip).active()],
+                     "direct_llm": count(run_validate(svc.store, svc.hub(), uid, trip, direct)), "system": count(system.violations)})
+        print(rows[-1]["id"], "direct", rows[-1]["direct_llm"]["hard"], rows[-1]["direct_llm"]["hard_codes"], "| system", rows[-1]["system"]["hard"], flush=True)
         svc.reject(trip)
     return {"rows": rows, "total_hard_direct_llm": sum(r["direct_llm"]["hard"] for r in rows), "total_hard_system": sum(r["system"]["hard"] for r in rows)}
 
@@ -141,11 +144,21 @@ def main() -> None:
     llm = get_llm()
     if not llm.is_real:
         raise SystemExit("未配置真实大模型（LLM_API_KEY）。这组对照不会用回放数据冒充，请配置后再运行。")
-    out = {"run_at": time.strftime("%Y-%m-%d %H:%M:%S"), "model": llm.name, "extraction": eval_extraction(), "direct_planning": eval_direct_planning()}
+    part = (sys.argv[1:] or ["all"])[0]      # extraction | planning | all（分开跑可避免单次运行过久）
+    f = ROOT / "eval" / "results" / "llm_eval.json"
+    out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    out.update({"run_at": time.strftime("%Y-%m-%d %H:%M:%S"), "model": llm.name})
     from travel_agent.storage.db import get_store
-    out["calls"] = get_store().call_stats("llm_eval")
-    (ROOT / "eval" / "results" / "llm_eval.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps(out, ensure_ascii=False, indent=1))
+    if part in ("extraction", "all"):
+        out["extraction"] = eval_extraction()
+        out["extraction_calls"] = get_store().call_stats("llm_eval")
+    if part in ("planning", "all"):
+        out["direct_planning"] = eval_direct_planning()
+        out["planning_calls"] = get_store().call_stats()
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in out.items() if k != "direct_planning"}, ensure_ascii=False, indent=1)[:6000])
+    if "direct_planning" in out:
+        print({k: out["direct_planning"][k] for k in ("total_hard_direct_llm", "total_hard_system")})
 
 
 if __name__ == "__main__":

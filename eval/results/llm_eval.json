@@ -1,0 +1,445 @@
+{
+ "run_at": "2026-11-27 23:24:38",
+ "model": "openai_compat:deepseek-v4-flash",
+ "extraction": {
+  "rows": [
+   {
+    "note": "demo_datong_route",
+    "text_only": {
+     "gold_places": 7,
+     "pred_places": 6,
+     "place_hit": 6,
+     "branch_gold": 0,
+     "branch_hit": 0,
+     "dish_gold": 0,
+     "dish_hit": 0,
+     "dish_wrong_owner": 0,
+     "price_gold": 0,
+     "price_hit": 0,
+     "flagged_uncertain": 0,
+     "elapsed_s": 13.1
+    },
+    "joint": {
+     "gold_places": 7,
+     "pred_places": 7,
+     "place_hit": 7,
+     "branch_gold": 0,
+     "branch_hit": 0,
+     "dish_gold": 0,
+     "dish_hit": 0,
+     "dish_wrong_owner": 0,
+     "price_gold": 0,
+     "price_hit": 0,
+     "flagged_uncertain": 0,
+     "elapsed_s": 13.98
+    }
+   },
+   {
+    "note": "demo_datong_food",
+    "text_only": {
+     "gold_places": 5,
+     "pred_places": 2,
+     "place_hit": 2,
+     "branch_gold": 1,
+     "branch_hit": 0,
+     "dish_gold": 7,
+     "dish_hit": 2,
+     "dish_wrong_owner": 0,
+     "price_gold": 3,
+     "price_hit": 0,
+     "flagged_uncertain": 0,
+     "elapsed_s": 4.54
+    },
+    "joint": {
+     "gold_places": 5,
+     "pred_places": 5,
+     "place_hit": 5,
+     "branch_gold": 1,
+     "branch_hit": 1,
+     "dish_gold": 7,
+     "dish_hit": 5,
+     "dish_wrong_owner": 0,
+     "price_gold": 3,
+     "price_hit": 3,
+     "flagged_uncertain": 1,
+     "elapsed_s": 19.43
+    }
+   },
+   {
+    "note": "demo_datong_food2",
+    "text_only": {
+     "gold_places": 2,
+     "pred_places": 3,
+     "place_hit": 2,
+     "branch_gold": 1,
+     "branch_hit": 1,
+     "dish_gold": 2,
+     "dish_hit": 2,
+     "dish_wrong_owner": 0,
+     "price_gold": 1,
+     "price_hit": 1,
+     "flagged_uncertain": 1,
+     "elapsed_s": 13.92
+    },
+    "joint": {
+     "gold_places": 2,
+     "pred_places": 3,
+     "place_hit": 2,
+     "branch_gold": 1,
+     "branch_hit": 1,
+     "dish_gold": 2,
+     "dish_hit": 2,
+     "dish_wrong_owner": 0,
+     "price_gold": 1,
+     "price_hit": 1,
+     "flagged_uncertain": 0,
+     "elapsed_s": 10.28
+    }
+   },
+   {
+    "note": "demo_tianjin",
+    "text_only": {
+     "gold_places": 6,
+     "pred_places": 6,
+     "place_hit": 6,
+     "branch_gold": 1,
+     "branch_hit": 1,
+     "dish_gold": 1,
+     "dish_hit": 0,
+     "dish_wrong_owner": 0,
+     "price_gold": 1,
+     "price_hit": 0,
+     "flagged_uncertain": 0,
+     "elapsed_s": 8.09
+    },
+    "joint": {
+     "gold_places": 6,
+     "pred_places": 6,
+     "place_hit": 6,
+     "branch_gold": 1,
+     "branch_hit": 1,
+     "dish_gold": 1,
+     "dish_hit": 1,
+     "dish_wrong_owner": 0,
+     "price_gold": 1,
+     "price_hit": 1,
+     "flagged_uncertain": 0,
+     "elapsed_s": 11.34
+    }
+   },
+   {
+    "note": "demo_luoyang",
+    "text_only": {
+     "gold_places": 5,
+     "pred_places": 0,
+     "place_hit": 0,
+     "branch_gold": 1,
+     "branch_hit": 0,
+     "dish_gold": 1,
+     "dish_hit": 0,
+     "dish_wrong_owner": 0,
+     "price_gold": 0,
+     "price_hit": 0,
+     "flagged_uncertain": 0,
+     "elapsed_s": 1.32
+    },
+    "joint": {
+     "gold_places": 5,
+     "pred_places": 5,
+     "place_hit": 5,
+     "branch_gold": 1,
+     "branch_hit": 1,
+     "dish_gold": 1,
+     "dish_hit": 1,
+     "dish_wrong_owner": 0,
+     "price_gold": 0,
+     "price_hit": 0,
+     "flagged_uncertain": 0,
+     "elapsed_s": 7.64
+    }
+   }
+  ],
+  "total": {
+   "text_only": {
+    "gold_places": 25,
+    "pred_places": 17,
+    "place_hit": 16,
+    "branch_gold": 4,
+    "branch_hit": 2,
+    "dish_gold": 11,
+    "dish_hit": 4,
+    "dish_wrong_owner": 0,
+    "price_gold": 5,
+    "price_hit": 1,
+    "flagged_uncertain": 1
+   },
+   "joint": {
+    "gold_places": 25,
+    "pred_places": 26,
+    "place_hit": 25,
+    "branch_gold": 4,
+    "branch_hit": 4,
+    "dish_gold": 11,
+    "dish_hit": 9,
+    "dish_wrong_owner": 0,
+    "price_gold": 5,
+    "price_hit": 5,
+    "flagged_uncertain": 1
+   }
+  }
+ },
+ "extraction_calls": [
+  {
+   "kind": "llm",
+   "name": "extract_note",
+   "calls": 10,
+   "ok": 10,
+   "total_s": 103.6,
+   "tokens_in": 14846,
+   "tokens_out": 19172
+  }
+ ],
+ "direct_planning": {
+  "rows": [
+   {
+    "id": "S1",
+    "requirements": "我不吃辣，总预算3000元，酒店每晚不超过400元",
+    "parsed_requirements": [
+     "[本次旅行｜饮食禁忌｜硬｜用户明确] 不吃辣",
+     "[本次旅行｜总预算｜硬｜用户明确] 总预算3000元",
+     "[本次旅行｜酒店每晚上限｜硬｜用户明确] 酒店每晚不超过400元"
+    ],
+    "direct_llm": {
+     "hard": 4,
+     "soft": 2,
+     "unknown": 16,
+     "hard_codes": {
+      "transit_gap": 3,
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 2,
+     "unknown": 13,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S2",
+    "requirements": "我不吃辣，总预算1800元",
+    "parsed_requirements": [
+     "[本次旅行｜饮食禁忌｜硬｜用户明确] 不吃辣",
+     "[本次旅行｜总预算｜硬｜用户明确] 本次旅行总预算1800元"
+    ],
+    "direct_llm": {
+     "hard": 4,
+     "soft": 2,
+     "unknown": 14,
+     "hard_codes": {
+      "transit_gap": 2,
+      "return_missing": 1,
+      "budget": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 1,
+     "unknown": 7,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S3",
+    "requirements": "总预算3000元",
+    "parsed_requirements": [
+     "[本次旅行｜总预算｜硬｜用户明确] 本次旅行总预算3000元"
+    ],
+    "direct_llm": {
+     "hard": 5,
+     "soft": 2,
+     "unknown": 14,
+     "hard_codes": {
+      "transit_gap": 4,
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 2,
+     "unknown": 12,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S4",
+    "requirements": "我不吃辣",
+    "parsed_requirements": [
+     "[本次旅行｜饮食禁忌｜硬｜用户明确] 不吃辣"
+    ],
+    "direct_llm": {
+     "hard": 4,
+     "soft": 1,
+     "unknown": 7,
+     "hard_codes": {
+      "transit_gap": 3,
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 1,
+     "unknown": 3,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S5",
+    "requirements": "每天步行不超过3公里，酒店每晚不超过300元",
+    "parsed_requirements": [
+     "[本次旅行｜每日步行上限｜硬｜用户明确] 每天步行不超过3公里",
+     "[本次旅行｜酒店每晚上限｜硬｜用户明确] 酒店每晚不超过300元"
+    ],
+    "direct_llm": {
+     "hard": 4,
+     "soft": 1,
+     "unknown": 9,
+     "hard_codes": {
+      "transit_gap": 3,
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 1,
+     "unknown": 9,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S6",
+    "requirements": "总预算1500元",
+    "parsed_requirements": [
+     "[本次旅行｜总预算｜硬｜用户明确] 总预算1500元"
+    ],
+    "direct_llm": {
+     "hard": 1,
+     "soft": 0,
+     "unknown": 6,
+     "hard_codes": {
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 0,
+     "unknown": 6,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S7",
+    "requirements": "总预算600元",
+    "parsed_requirements": [
+     "[本次旅行｜总预算｜硬｜用户明确] 总预算600元"
+    ],
+    "direct_llm": {
+     "hard": 2,
+     "soft": 0,
+     "unknown": 6,
+     "hard_codes": {
+      "transit_gap": 1,
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 0,
+     "unknown": 5,
+     "hard_codes": {}
+    }
+   },
+   {
+    "id": "S8",
+    "requirements": "总预算2600元，酒店每晚不超过400元",
+    "parsed_requirements": [
+     "[本次旅行｜总预算｜硬｜用户明确] 总预算2600元",
+     "[本次旅行｜酒店每晚上限｜硬｜用户明确] 酒店每晚不超过400元"
+    ],
+    "direct_llm": {
+     "hard": 4,
+     "soft": 2,
+     "unknown": 9,
+     "hard_codes": {
+      "transit_gap": 3,
+      "return_missing": 1
+     }
+    },
+    "system": {
+     "hard": 0,
+     "soft": 2,
+     "unknown": 6,
+     "hard_codes": {}
+    }
+   }
+  ],
+  "total_hard_direct_llm": 28,
+  "total_hard_system": 0
+ },
+ "planning_calls": [
+  {
+   "kind": "llm",
+   "name": "direct_plan",
+   "calls": 8,
+   "ok": 8,
+   "total_s": 124.96,
+   "tokens_in": 9483,
+   "tokens_out": 23745
+  },
+  {
+   "kind": "llm",
+   "name": "explain_plan",
+   "calls": 9,
+   "ok": 8,
+   "total_s": 59.72,
+   "tokens_in": 26230,
+   "tokens_out": 11984
+  },
+  {
+   "kind": "llm",
+   "name": "extract_note",
+   "calls": 5,
+   "ok": 5,
+   "total_s": 34.88,
+   "tokens_in": 7512,
+   "tokens_out": 7565
+  },
+  {
+   "kind": "llm",
+   "name": "parse_feedback",
+   "calls": 8,
+   "ok": 8,
+   "total_s": 9.17,
+   "tokens_in": 9895,
+   "tokens_out": 1312
+  },
+  {
+   "kind": "tool",
+   "name": "map.search_poi",
+   "calls": 192,
+   "ok": 192,
+   "total_s": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "kind": "tool",
+   "name": "weather.daily",
+   "calls": 42,
+   "ok": 42,
+   "total_s": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

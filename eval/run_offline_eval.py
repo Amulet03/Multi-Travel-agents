@@ -71,8 +71,8 @@ SCENARIOS = [
 ]
 
 
-def new_trip(svc: TripService, sc: dict) -> str:
-    trip = svc.create_trip("eval_" + sc["id"], TripParams(origin="北京", start_date=sc["start"], end_date=sc["end"], people=2,
+def new_trip(svc: TripService, sc: dict, user: str | None = None) -> str:
+    trip = svc.create_trip(user or "eval_" + sc["id"], TripParams(origin="北京", start_date=sc["start"], end_date=sc["end"], people=2,
                                                           arrive_time=sc["arrive"], return_time=sc["ret"]))
     svc.import_demo(trip, with_priorities=True)
     for p in svc.places(trip):

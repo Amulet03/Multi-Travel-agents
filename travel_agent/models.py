@@ -125,6 +125,7 @@ class CandidatePlace(BaseModel):
     name: str
     category: PlaceCategory = "other"
     city: Optional[str] = None
+    city_candidates: list[str] = Field(default_factory=list, description="笔记涉及多个城市且该地点未写明城市时的候选城市")
     branch: Optional[str] = None
     address_hint: Optional[str] = None
     dishes: list[Dish] = Field(default_factory=list)

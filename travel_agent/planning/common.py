@@ -118,7 +118,28 @@ def stop_from_place(place: CandidatePlace, hub: DataHub) -> Optional[Stop]:
              info_status=info["status"], info_source=info["source"], pref_part=_pref_part(place))
     if not dur:
         s.notes.append("停留时长未知，按默认值估计")
+    if info["source"] and info["status"] == "unverified" and info["indoor"] is not None:
+        s.notes.append(info["source"])
+    # 地图没有票价/人均时，用笔记里的价格线索估算费用，并标明是历史线索
+    key = "avg_meal_cost" if place.category == "restaurant" else "ticket"
+    if getattr(s, key) is None:
+        v = _price_from_hints(place.price_hints, place.category)
+        if v is not None:
+            setattr(s, key, v)
+            s.info_status = "historical_hint"
+            s.notes.append(f"费用约 {v:.0f} 元/人，取自笔记里的说法（{place.price_hints[0]}），不是当前价格")
     return s
+
+
+def _price_from_hints(hints: list[str], category: str) -> Optional[float]:
+    import re
+    for h in hints:
+        if category == "restaurant" and not any(k in h for k in ("人均", "/人", "一碗", "每人")):
+            continue
+        m = re.search(r"(\d+(?:\.\d+)?)", h)
+        if m and 0 < float(m.group(1)) < 2000:
+            return float(m.group(1))
+    return None
 
 
 def build_context(store: Store, hub: DataHub, user_id: str, trip_id: str, city: str,

@@ -1,0 +1,774 @@
+{
+ "run_at": "2026-11-27 23:19:53",
+ "modes": {
+  "大模型": "真实调用（openai_compat:deepseek-v4-flash）",
+  "地图/算路": "真实调用（高德 Web 服务）",
+  "天气": "真实调用（Open-Meteo）",
+  "小红书获取": "真实 HTTP 获取公开页面",
+  "OCR": "本地 PaddleOCR（PP-OCRv5_mobile_det + PP-OCRv5_server_rec）"
+ },
+ "match_after_fix": {
+  "matched": 23,
+  "ambiguous": 15,
+  "unmatched": 4
+ },
+ "steps": [
+  {
+   "step": "要求",
+   "status": "requirements_updated",
+   "pending": null
+  },
+  {
+   "step": "规划大同",
+   "status": "awaiting_confirm",
+   "pending": "confirm_plan"
+  },
+  {
+   "step": "确认",
+   "status": "saved",
+   "pending": null
+  },
+  {
+   "step": "修改：第二天下午换室内",
+   "status": "awaiting_confirm",
+   "pending": "confirm_plan"
+  },
+  {
+   "step": "确认修改",
+   "status": "saved",
+   "pending": null
+  }
+ ],
+ "v1": {
+  "items": [
+   {
+    "date": "2026-12-05",
+    "start": "10:06",
+    "end": "10:26",
+    "name": "到达 大同南站",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "confirmed",
+    "transit": {
+     "minutes": 0,
+     "distance_m": 0,
+     "mode": "none",
+     "basis": "none",
+     "source": ""
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "11:02",
+    "end": "12:32",
+    "name": "云冈石窟",
+    "indoor": null,
+    "cost": 240.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 36,
+     "distance_m": 26018,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "12:32",
+    "end": "13:32",
+    "name": "午餐（就近自行安排）",
+    "indoor": true,
+    "cost": 80.0,
+    "cost_status": "estimated",
+    "transit": {
+     "minutes": 0,
+     "distance_m": 0,
+     "mode": "none",
+     "basis": "none",
+     "source": ""
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "15:18",
+    "end": "16:48",
+    "name": "悬空寺",
+    "indoor": null,
+    "cost": 30.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 106,
+     "distance_m": 83190,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "18:21",
+    "end": "19:21",
+    "name": "凯鸽酒楼(大同操场城街店)",
+    "indoor": true,
+    "cost": 120.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 93,
+     "distance_m": 72548,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "19:34",
+    "end": "21:04",
+    "name": "大同古城",
+    "indoor": null,
+    "cost": 0.0,
+    "cost_status": "unverified",
+    "transit": {
+     "minutes": 13,
+     "distance_m": 3331,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "21:16",
+    "end": "21:16",
+    "name": "回酒店：花正开青年旅舍•住宿青旅",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "confirmed",
+    "transit": {
+     "minutes": 12,
+     "distance_m": 2637,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "09:14",
+    "end": "10:44",
+    "name": "华严寺",
+    "indoor": null,
+    "cost": 80.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 14,
+     "distance_m": 2302,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "11:00",
+    "end": "12:00",
+    "name": "凤临阁",
+    "indoor": true,
+    "cost": 140.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 6,
+     "distance_m": 414,
+     "mode": "walk",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "13:30",
+    "end": "15:00",
+    "name": "永安禅寺",
+    "indoor": null,
+    "cost": 60.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 90,
+     "distance_m": 67131,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "15:04",
+    "end": "16:34",
+    "name": "圆觉寺",
+    "indoor": null,
+    "cost": 60.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 4,
+     "distance_m": 270,
+     "mode": "walk",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "17:50",
+    "end": "18:30",
+    "name": "返程：大同南站 出发",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "confirmed",
+    "transit": {
+     "minutes": 76,
+     "distance_m": 58731,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   }
+  ],
+  "cost": {
+   "intercity": 600.0,
+   "hotel": 0.0,
+   "tickets": 470.0,
+   "meals": 340.0,
+   "local_transport": 758.9,
+   "total": 2168.9,
+   "people": 2,
+   "notes": [
+    "酒店价格未知，未计入总费用",
+    "城际交通费用为演示/估算值，以实际购票为准",
+    "市内交通费用按算路结果估算"
+   ]
+  },
+  "hotel": "花正开青年旅舍•住宿青旅",
+  "hard": [],
+  "unknown": 20,
+  "unscheduled": [
+   {
+    "place_id": "pl_1b5fbcb729",
+    "name": "东南邑",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_59392d0394",
+    "name": "刘姥姥豆面老号",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_da5828f0fc",
+    "name": "喜晋道",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_3708bb5f75",
+    "name": "369",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_840edf317c",
+    "name": "新升刀削",
+    "priority": "unset",
+    "reason": "地图中未找到，位置未知，无法计算路程"
+   },
+   {
+    "place_id": "pl_f93cd631db",
+    "name": "龍聚祥烧麦馆",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_09b3e3264a",
+    "name": "凯鸽酒楼",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_3a9b3acf47",
+    "name": "面麒麟",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_ad3a5f1d3c",
+    "name": "顺意凉粉",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_47d69dcc63",
+    "name": "浑源古城",
+    "priority": "optional",
+    "reason": "未找到可行的时间：午餐（就近自行安排） 在用餐时段/营业时间内放不下"
+   },
+   {
+    "place_id": "pl_f1e71f8ec1",
+    "name": "九龙壁",
+    "priority": "optional",
+    "reason": "未找到可行的时间：午餐（就近自行安排） 在用餐时段/营业时间内放不下"
+   },
+   {
+    "place_id": "pl_f2d249cce3",
+    "name": "善化寺",
+    "priority": "optional",
+    "reason": "未找到可行的时间：午餐（就近自行安排） 在用餐时段/营业时间内放不下"
+   },
+   {
+    "place_id": "pl_0808743aa2",
+    "name": "城墙",
+    "priority": "optional",
+    "reason": "未找到可行的时间：午餐（就近自行安排） 在用餐时段/营业时间内放不下"
+   },
+   {
+    "place_id": "pl_2c05ddcb75",
+    "name": "恒山",
+    "priority": "optional",
+    "reason": "未找到可行的时间：午餐（就近自行安排） 在用餐时段/营业时间内放不下"
+   },
+   {
+    "place_id": "pl_2721a5bc34",
+    "name": "佛小伴概念店",
+    "priority": "optional",
+    "reason": "未找到可行的时间：来不及在 21:30 前回到酒店"
+   },
+   {
+    "place_id": "pl_8c691f3946",
+    "name": "代王府",
+    "priority": "optional",
+    "reason": "未找到可行的时间：午餐（就近自行安排） 在用餐时段/营业时间内放不下"
+   }
+  ],
+  "routed_legs": 10,
+  "estimated_legs": 0
+ },
+ "v2": {
+  "items": [
+   {
+    "date": "2026-12-05",
+    "start": "10:06",
+    "end": "10:26",
+    "name": "到达 大同南站",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "confirmed",
+    "transit": {
+     "minutes": 0,
+     "distance_m": 0,
+     "mode": "none",
+     "basis": "none",
+     "source": ""
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "11:02",
+    "end": "12:32",
+    "name": "云冈石窟",
+    "indoor": null,
+    "cost": 240.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 36,
+     "distance_m": 26018,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "12:32",
+    "end": "13:32",
+    "name": "午餐（就近自行安排）",
+    "indoor": true,
+    "cost": 80.0,
+    "cost_status": "estimated",
+    "transit": {
+     "minutes": 0,
+     "distance_m": 0,
+     "mode": "none",
+     "basis": "none",
+     "source": ""
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "15:18",
+    "end": "16:48",
+    "name": "悬空寺",
+    "indoor": null,
+    "cost": 30.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 106,
+     "distance_m": 83190,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "18:21",
+    "end": "19:21",
+    "name": "凯鸽酒楼(大同操场城街店)",
+    "indoor": true,
+    "cost": 120.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 93,
+     "distance_m": 72548,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "19:34",
+    "end": "21:04",
+    "name": "大同古城",
+    "indoor": null,
+    "cost": 0.0,
+    "cost_status": "unverified",
+    "transit": {
+     "minutes": 13,
+     "distance_m": 3331,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-05",
+    "start": "21:16",
+    "end": "21:16",
+    "name": "回酒店：花正开青年旅舍•住宿青旅",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "confirmed",
+    "transit": {
+     "minutes": 12,
+     "distance_m": 2637,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "09:14",
+    "end": "10:44",
+    "name": "华严寺",
+    "indoor": null,
+    "cost": 80.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 14,
+     "distance_m": 2302,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "11:00",
+    "end": "12:00",
+    "name": "凤临阁",
+    "indoor": true,
+    "cost": 140.0,
+    "cost_status": "historical_hint",
+    "transit": {
+     "minutes": 6,
+     "distance_m": 414,
+     "mode": "walk",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "12:05",
+    "end": "13:05",
+    "name": "佛小伴概念店",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "unverified",
+    "transit": {
+     "minutes": 5,
+     "distance_m": 308,
+     "mode": "walk",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "13:14",
+    "end": "14:44",
+    "name": "中国雕塑博物馆",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "unverified",
+    "transit": {
+     "minutes": 9,
+     "distance_m": 1497,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "15:08",
+    "end": "16:38",
+    "name": "大同市博物馆",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "unverified",
+    "transit": {
+     "minutes": 24,
+     "distance_m": 7422,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "start": "16:59",
+    "end": "18:30",
+    "name": "返程：大同南站 出发",
+    "indoor": true,
+    "cost": 0.0,
+    "cost_status": "confirmed",
+    "transit": {
+     "minutes": 21,
+     "distance_m": 5916,
+     "mode": "taxi",
+     "basis": "routed",
+     "source": "高德算路"
+    }
+   }
+  ],
+  "cost": {
+   "intercity": 600.0,
+   "hotel": 0.0,
+   "tickets": 350.0,
+   "meals": 340.0,
+   "local_transport": 522.6,
+   "total": 1812.6,
+   "people": 2,
+   "notes": [
+    "酒店价格未知，未计入总费用",
+    "城际交通费用为演示/估算值，以实际购票为准",
+    "市内交通费用按算路结果估算"
+   ]
+  },
+  "hotel": "花正开青年旅舍•住宿青旅",
+  "hard": [],
+  "unknown": 22,
+  "unscheduled": [
+   {
+    "place_id": "pl_1b5fbcb729",
+    "name": "东南邑",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_59392d0394",
+    "name": "刘姥姥豆面老号",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_da5828f0fc",
+    "name": "喜晋道",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_3708bb5f75",
+    "name": "369",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_840edf317c",
+    "name": "新升刀削",
+    "priority": "unset",
+    "reason": "地图中未找到，位置未知，无法计算路程"
+   },
+   {
+    "place_id": "pl_f93cd631db",
+    "name": "龍聚祥烧麦馆",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_09b3e3264a",
+    "name": "凯鸽酒楼",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_3a9b3acf47",
+    "name": "面麒麟",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_ad3a5f1d3c",
+    "name": "顺意凉粉",
+    "priority": "unset",
+    "reason": "有多家同名店，尚未选择分店，无法计算路程"
+   },
+   {
+    "place_id": "pl_19e4b01657",
+    "name": "永安禅寺",
+    "priority": "optional",
+    "reason": "未找到可行的时间：12-06下午需安排室内（你的要求：第二天（12月6日）下午改为室内活动），永安禅寺 是不确定是否室内"
+   },
+   {
+    "place_id": "pl_0f29ecc391",
+    "name": "圆觉寺",
+    "priority": "optional",
+    "reason": "未找到可行的时间：12-06下午需安排室内（你的要求：第二天（12月6日）下午改为室内活动），圆觉寺 是不确定是否室内"
+   },
+   {
+    "place_id": "pl_47d69dcc63",
+    "name": "浑源古城",
+    "priority": "optional",
+    "reason": "未找到可行的时间：12-06下午需安排室内（你的要求：第二天（12月6日）下午改为室内活动），浑源古城 是不确定是否室内"
+   },
+   {
+    "place_id": "pl_f1e71f8ec1",
+    "name": "九龙壁",
+    "priority": "optional",
+    "reason": "未找到可行的时间：会赶不上已固定的安排「华严寺」(09:14)"
+   },
+   {
+    "place_id": "pl_f2d249cce3",
+    "name": "善化寺",
+    "priority": "optional",
+    "reason": "未找到可行的时间：会赶不上已固定的安排「华严寺」(09:14)"
+   },
+   {
+    "place_id": "pl_0808743aa2",
+    "name": "城墙",
+    "priority": "optional",
+    "reason": "未找到可行的时间：会赶不上已固定的安排「华严寺」(09:14)"
+   },
+   {
+    "place_id": "pl_2c05ddcb75",
+    "name": "恒山",
+    "priority": "optional",
+    "reason": "未找到可行的时间：12-06下午需安排室内（你的要求：第二天（12月6日）下午改为室内活动），恒山 是不确定是否室内"
+   },
+   {
+    "place_id": "pl_8c691f3946",
+    "name": "代王府",
+    "priority": "optional",
+    "reason": "未找到可行的时间：12-06下午需安排室内（你的要求：第二天（12月6日）下午改为室内活动），代王府 是不确定是否室内"
+   },
+   {
+    "place_id": "alt_B0FFKGPSN8",
+    "name": "大同市美术馆",
+    "priority": "optional",
+    "reason": "未找到可行的时间：来不及在 18:00 前赶到车站"
+   },
+   {
+    "place_id": "alt_B0MU9DYYXH",
+    "name": "忻东旺美术馆",
+    "priority": "optional",
+    "reason": "未找到可行的时间：来不及在 18:00 前赶到车站"
+   }
+  ],
+  "routed_legs": 11,
+  "estimated_legs": 0
+ },
+ "requirements_after": [
+  "[本次旅行｜饮食禁忌｜硬｜用户明确] 不吃辣",
+  "[本次旅行｜总预算｜硬｜用户明确] 总预算3000元",
+  "[本次旅行｜酒店每晚上限｜硬｜用户明确] 酒店每晚不超过400元",
+  "[2026-12-06下午｜只排室内｜硬｜用户明确] 第二天（12月6日）下午改为室内活动"
+ ],
+ "calls": [
+  {
+   "kind": "llm",
+   "name": "explain_changes",
+   "calls": 1,
+   "ok": 1,
+   "total_s": 9.39,
+   "tokens_in": 1401,
+   "tokens_out": 1671
+  },
+  {
+   "kind": "llm",
+   "name": "explain_plan",
+   "calls": 1,
+   "ok": 1,
+   "total_s": 12.71,
+   "tokens_in": 3173,
+   "tokens_out": 2779
+  },
+  {
+   "kind": "llm",
+   "name": "extract_note",
+   "calls": 4,
+   "ok": 4,
+   "total_s": 222.66,
+   "tokens_in": 11755,
+   "tokens_out": 30166
+  },
+  {
+   "kind": "llm",
+   "name": "parse_feedback",
+   "calls": 2,
+   "ok": 2,
+   "total_s": 3.22,
+   "tokens_in": 2588,
+   "tokens_out": 641
+  },
+  {
+   "kind": "tool",
+   "name": "map.route",
+   "calls": 171,
+   "ok": 171,
+   "total_s": 58.18,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "kind": "tool",
+   "name": "map.search_poi",
+   "calls": 110,
+   "ok": 110,
+   "total_s": 36.08,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "kind": "tool",
+   "name": "weather.daily",
+   "calls": 2,
+   "ok": 2,
+   "total_s": 1.82,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ],
+ "elapsed_s": 107.4
+}

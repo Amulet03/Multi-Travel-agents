@@ -1,0 +1,1268 @@
+{
+ "run_at": "2026-11-27 23:15:08",
+ "modes": {
+  "大模型": "真实调用（openai_compat:deepseek-v4-flash）",
+  "地图/算路": "真实调用（高德 Web 服务）",
+  "天气": "真实调用（Open-Meteo）",
+  "小红书获取": "真实 HTTP 获取公开页面",
+  "OCR": "本地 PaddleOCR（PP-OCRv5_mobile_det + PP-OCRv5_server_rec）"
+ },
+ "elapsed_s": 340.8,
+ "notes": [
+  {
+   "source_url": "https://www.xiaohongshu.com/explore/6a539bf2000000001101ea3b",
+   "note_key": "6a539bf2000000001101ea3b",
+   "title": "复盘大同两日游行程，总结了几点优化思路",
+   "fetch_status": "success",
+   "fetch_reason": "",
+   "duplicate": false,
+   "images_total": 9,
+   "images_ok": 9,
+   "ocr_ok": 9,
+   "ocr_no_text": 0,
+   "ocr_low_quality": 0,
+   "ocr_failed": 0,
+   "extraction": "ok",
+   "extraction_note": "",
+   "places_found": 14,
+   "needs_user_input": false
+  },
+  {
+   "source_url": "https://www.xiaohongshu.com/explore/695181970000000022022b55",
+   "note_key": "695181970000000022022b55",
+   "title": "玩在大同·北京出发周末两日行",
+   "fetch_status": "success",
+   "fetch_reason": "",
+   "duplicate": false,
+   "images_total": 10,
+   "images_ok": 10,
+   "ocr_ok": 9,
+   "ocr_no_text": 0,
+   "ocr_low_quality": 1,
+   "ocr_failed": 0,
+   "extraction": "ok",
+   "extraction_note": "0 张图片识别失败、1 张识别质量低，其中的信息可能缺失，可对照原图修改",
+   "places_found": 18,
+   "needs_user_input": false
+  },
+  {
+   "source_url": "https://www.xiaohongshu.com/explore/6923f4b3000000001e02cee4",
+   "note_key": "6923f4b3000000001e02cee4",
+   "title": "北京—大同周末游体验帖（上）",
+   "fetch_status": "success",
+   "fetch_reason": "",
+   "duplicate": false,
+   "images_total": 9,
+   "images_ok": 9,
+   "ocr_ok": 0,
+   "ocr_no_text": 6,
+   "ocr_low_quality": 3,
+   "ocr_failed": 0,
+   "extraction": "ok",
+   "extraction_note": "0 张图片识别失败、3 张识别质量低，其中的信息可能缺失，可对照原图修改",
+   "places_found": 12,
+   "needs_user_input": false
+  },
+  {
+   "source_url": "https://www.xiaohongshu.com/explore/6a536863000000002103d2e7",
+   "note_key": "6a536863000000002103d2e7",
+   "title": "📍大同亲子游｜暑假3日旅行攻略💙",
+   "fetch_status": "success",
+   "fetch_reason": "",
+   "duplicate": false,
+   "images_total": 18,
+   "images_ok": 18,
+   "ocr_ok": 8,
+   "ocr_no_text": 9,
+   "ocr_low_quality": 1,
+   "ocr_failed": 0,
+   "extraction": "ok",
+   "extraction_note": "0 张图片识别失败、1 张识别质量低，其中的信息可能缺失，可对照原图修改",
+   "places_found": 16,
+   "needs_user_input": false
+  }
+ ],
+ "places": [
+  {
+   "name": "应县木塔",
+   "branch": null,
+   "category": "attraction",
+   "city": "朔州市",
+   "notes": 4,
+   "match": "matched",
+   "poi": "应县木塔",
+   "poi_addr": "应县应县迎宾北路",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "门票：￥50/人",
+    "💰门票48/人"
+   ],
+   "conditions": [
+    "请讲解",
+    "木塔因倾斜只开放一层，其余各层内部布局可上GZH看VR",
+    "殿内禁止拍照",
+    "当日票可二次进入，可以中途出来吃个饭",
+    "只能进一层，不能登塔",
+    "恒山游客中心→应县木塔 直通车29/人",
+    "应县木塔→大同古城 直通车39/人",
+    "自驾1小时20分钟"
+   ],
+   "not_recommended": false,
+   "evidence_total": 9,
+   "evidence_verified": 9,
+   "evidence_from_image": 4,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认",
+    "所在城市原文未明确写出（仅提到直通车串联朔州、浑源的景点）",
+    "开放时间取自 OCR 行“时间：800-18:00”，该行可能有错字",
+    "笔记未写明应县木塔所在城市",
+    "文中未说明应县木塔所在城市及具体游玩信息"
+   ]
+  },
+  {
+   "name": "净土寺",
+   "branch": null,
+   "category": "attraction",
+   "city": "天水市",
+   "notes": 2,
+   "match": "matched",
+   "poi": "净土寺",
+   "poi_addr": "麦积区东南,仙人崖后川",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "门票：￥15/人",
+    "💰门票15/人"
+   ],
+   "conditions": [
+    "建议预留时间给净土寺观赏藻井，净土寺门口就是坐直通车的地方"
+   ],
+   "not_recommended": false,
+   "evidence_total": 6,
+   "evidence_verified": 6,
+   "evidence_from_image": 4,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认",
+    "藻井、披发石狮、琉璃武士等看点描述多来自标有低置信的 OCR 行，可能有错字",
+    "图片9「九眼藻井」未标注所属寺庙，正文只提到净土寺藻井，归属不确定；该图多行 OCR 标为⟨低置信⟩"
+   ]
+  },
+  {
+   "name": "永安禅寺",
+   "branch": null,
+   "category": "attraction",
+   "city": null,
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "门票：￥30/人（永安禅寺+圆觉寺）"
+   ],
+   "conditions": [
+    "请讲解"
+   ],
+   "not_recommended": false,
+   "evidence_total": 4,
+   "evidence_verified": 4,
+   "evidence_from_image": 3,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认",
+    "壁画、明王像等细节描述的 OCR 行大量标有低置信，内容可能有误"
+   ]
+  },
+  {
+   "name": "圆觉寺",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同市",
+   "notes": 1,
+   "match": "matched",
+   "poi": "圆觉寺",
+   "poi_addr": "浑源县永安镇石桥北巷与永安西街交叉口北220米",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "￥30/人（永安禅寺+圆觉寺联票）"
+   ],
+   "conditions": [],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 2,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认",
+    "票价为与永安禅寺的联票，无法拆分单寺票价",
+    "“古利：圆觉寺”为低置信 OCR 行，字面可能有误"
+   ]
+  },
+  {
+   "name": "云冈石窟",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 4,
+   "match": "matched",
+   "poi": "云冈石窟",
+   "poi_addr": "云冈区晋福花园东北侧",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "门票：￥120/人",
+    "💰门票100/人"
+   ],
+   "conditions": [
+    "请讲解",
+    "作者建议中午2点前到，下午客流量比上午少",
+    "可从云冈石窟坐景区直通车到大同南站返程",
+    "门口拼了个讲解",
+    "大同南站→云冈石窟 景区直通车 💰10/人",
+    "提前在小红书预约讲解@犀讲大同",
+    "建议先看云冈石窟纪录片《石窟中国》",
+    "网红拍照打卡点需排很久且天气很冷，个人认为没必要排队",
+    "租车自驾30分钟到",
+    "请了导游讲解"
+   ],
+   "not_recommended": false,
+   "evidence_total": 13,
+   "evidence_verified": 13,
+   "evidence_from_image": 3,
+   "uncertain": [
+    "开放时间取自 OCR 行“时间：830-17:30”，可能有错字",
+    "第3、6、19、20窟等编号与讲解内容来自低置信 OCR 行"
+   ]
+  },
+  {
+   "name": "华严寺",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 3,
+   "match": "matched",
+   "poi": "华严寺",
+   "poi_addr": "平城区清远街89号",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "💰40/人"
+   ],
+   "conditions": [
+    "古街的几个寺关门时间早，一定规划好"
+   ],
+   "not_recommended": false,
+   "evidence_total": 5,
+   "evidence_verified": 5,
+   "evidence_from_image": 2,
+   "uncertain": [
+    "图片2 OCR 出现「华严寺旁」⟨低置信⟩，内容模糊，无法提取有效地点信息",
+    "图片9 OCR“寺华 ⟨低置信⟩”疑与华严寺相关，文字不可用"
+   ]
+  },
+  {
+   "name": "悬空寺",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同市",
+   "notes": 2,
+   "match": "matched",
+   "poi": "悬空寺",
+   "poi_addr": "浑源县大磁窑镇203省道恒山山腰",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "💰门票15/人+登临票100/人"
+   ],
+   "conditions": [
+    "登临票需抢，作者没抢到",
+    "作者本次行程实际未去，省去后体验感与悠闲度反而提升",
+    "提前买，限流",
+    "楼梯窄，穿好走的鞋",
+    "摆渡车前往悬空寺 💰20/人（现场买，含5次恒山景区内乘车，留好）"
+   ],
+   "not_recommended": false,
+   "evidence_total": 5,
+   "evidence_verified": 5,
+   "evidence_from_image": 2,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认",
+    "作者未实际游览，未产生门票、开放时间等信息"
+   ]
+  },
+  {
+   "name": "大同古城",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 2,
+   "match": "matched",
+   "poi": "大同古城",
+   "poi_addr": "平城区古城街道御河西路西",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "大多数是40元一天"
+   ],
+   "conditions": [
+    "可扫共享单车在古城夜游",
+    "古城里好吃的店铺较多，人少可问能否点半份",
+    "四通八达，住哪里都还好",
+    "古城里面好多民宿在建",
+    "可以直接问民宿老板租赁，或者路上",
+    "作者所住民宿半天收了40元，不推荐该收费"
+   ],
+   "not_recommended": false,
+   "evidence_total": 6,
+   "evidence_verified": 6,
+   "evidence_from_image": 2,
+   "uncertain": [
+    "地址线索未在原文中出现，已清空",
+    "“不推荐”指作者所住民宿的租赁收费，不一定指电动车出行本身",
+    "地点名称未在原文/图片文字中逐字出现，可能是模型改写或补全"
+   ]
+  },
+  {
+   "name": "浑源古城",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同市",
+   "notes": 1,
+   "match": "matched",
+   "poi": "浑源古城",
+   "poi_addr": "浑源县永安东西街和恒山南北路十字路口",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "可去文庙，或在古城里悠闲散步、吃点东西"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 1,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认"
+   ]
+  },
+  {
+   "name": "《何以悬空寺》实景演艺",
+   "branch": null,
+   "category": "attraction",
+   "city": null,
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "悬空寺",
+    "何以悬空寺"
+   ],
+   "dishes": [],
+   "price_hints": [
+    "门票：￥195/双人票，抖音团购"
+   ],
+   "conditions": [
+    "网上购票→预约场次→现场换票",
+    "作者没抢到演出门票",
+    "山里很冷，需注意保暖"
+   ],
+   "not_recommended": false,
+   "evidence_total": 4,
+   "evidence_verified": 4,
+   "evidence_from_image": 4,
+   "uncertain": [
+    "笔记涉及多个城市（大同、朔州），该地点属于哪个城市待确认",
+    "场次、换票流程、观演分区等描述多来自标有低置信的 OCR 行",
+    "“晚上《何以悬空寺》演出门票也没抢到”位于图片2末尾，OCR 行序可能与实际排版不一致",
+    "地点名称未在原文/图片文字中逐字出现，可能是模型改写或补全"
+   ]
+  },
+  {
+   "name": "大同欢庭假日酒店",
+   "branch": "大同古城店",
+   "category": "hotel",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "大同欢庭假日酒店(大同古城店)",
+   "poi_addr": "平城区东信园西门旁",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "￥321晚"
+   ],
+   "conditions": [
+    "方便早上赶景区直通车"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 1,
+   "uncertain": [
+    "地址线索未在原文中出现，已清空"
+   ]
+  },
+  {
+   "name": "大同景区直通车",
+   "branch": null,
+   "category": "transport",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "晋蕙游大同景区直通车",
+   "poi_addr": "云冈区平德路与和宁街交叉口南500米",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "大同古城站→应县木塔 ￥39/人；应县木塔站→悬空寺 ￥29/人；大同古城站→云冈石窟 ￥10/人"
+   ],
+   "conditions": [
+    "务必在官方平台订票（fwh“大同景区直通车”）",
+    "提前订票，节假日可能售罄；行程有变可改签或退票",
+    "售罄时多刷新可以捡漏",
+    "准时发车",
+    "同行超过2人时包车更划算：第一程打车后与滴滴司机商量包车一天，大同到朔州再到浑源再回大同大概200元左右"
+   ],
+   "not_recommended": false,
+   "evidence_total": 5,
+   "evidence_verified": 5,
+   "evidence_from_image": 3,
+   "uncertain": [
+    "班次时间的 OCR 行（如“730/8：309:301030/13：30”）明显错乱，不能直接引用为发车时刻"
+   ]
+  },
+  {
+   "name": "3路公交（公交四公司上车）",
+   "branch": null,
+   "category": "transport",
+   "city": "大同",
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "1/人"
+   ],
+   "conditions": [
+    "10min一趟"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 1,
+   "uncertain": [
+    "票面写法为“1/人”，未写货币单位",
+    "地点名称未在原文/图片文字中逐字出现，可能是模型改写或补全"
+   ]
+  },
+  {
+   "name": "大同南站",
+   "branch": null,
+   "category": "transport",
+   "city": "大同",
+   "notes": 2,
+   "match": "matched",
+   "poi": "大同南站",
+   "poi_addr": "平城区开源街",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "可作为返程站，从云冈石窟坐直通车直达更省时",
+    "大同南站→云冈石窟 景区直通车 💰10/人",
+    "周日 19:14-20:59 大同南→北京北 返回"
+   ],
+   "not_recommended": false,
+   "evidence_total": 4,
+   "evidence_verified": 4,
+   "evidence_from_image": 1,
+   "uncertain": []
+  },
+  {
+   "name": "东方削面",
+   "branch": "迎泽街店",
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "东方削面(迎泽街店)",
+   "poi_addr": "平城区云中路建设里小区西区36号楼底商",
+   "candidates": [],
+   "dishes": [
+    "面"
+   ],
+   "price_hints": [
+    "💰30/人"
+   ],
+   "conditions": [],
+   "not_recommended": true,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "九龙壁",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 2,
+   "match": "matched",
+   "poi": "九龙壁",
+   "poi_addr": "平城区大同古城大东街18号",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "💰10/人"
+   ],
+   "conditions": [
+    "可以在路边看，没必要买门票进去"
+   ],
+   "not_recommended": true,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "地址线索未在原文中出现，已清空"
+   ]
+  },
+  {
+   "name": "善化寺",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 2,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "善化寺地面停车场",
+    "善化寺(公交站)",
+    "善化寺-一念堂",
+    "善化寺游客服务中心",
+    "善化寺出口广场",
+    "善化寺停车场"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "我们没能进去，有些遗憾",
+    "古街的几个寺关门时间早，一定规划好",
+    "门口请了讲解员"
+   ],
+   "not_recommended": false,
+   "evidence_total": 3,
+   "evidence_verified": 3,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "全季酒店",
+   "branch": "大同大有广场店",
+   "category": "hotel",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "全季酒店(大同大有广场店)",
+    "全季酒店大同大有广场店大堂"
+   ],
+   "dishes": [],
+   "price_hints": [
+    "💰290/晚"
+   ],
+   "conditions": [
+    "干净暖和，离古城不远",
+    "早餐很棒"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "凤临阁",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 3,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "凤临阁",
+    "凤临阁(御东分店)",
+    "凤临阁·味庄",
+    "凤临阁(东南邑店)法华寺斜对面",
+    "凤临阁点心行",
+    "凤临阁民宿(武定街西店)"
+   ],
+   "dishes": [
+    "百花烧麦",
+    "猪肉烧麦",
+    "羊杂",
+    "黄米凉糕",
+    "凉粉"
+   ],
+   "price_hints": [
+    "💰人均70"
+   ],
+   "conditions": [
+    "一定要提前排号，我们不到五点取的号，大概六点半叫到，过号作废",
+    "排队人都超级多",
+    "很多家是在室外排队",
+    "吃完可以参观整个餐厅"
+   ],
+   "not_recommended": false,
+   "evidence_total": 6,
+   "evidence_verified": 6,
+   "evidence_from_image": 1,
+   "uncertain": [
+    "作者未实际到店，仅提及排队情况",
+    "作者仅评价“餐品口味就一般”，未明确说推荐或不推荐，情感倾向待确认"
+   ]
+  },
+  {
+   "name": "东南邑",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 2,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "东南邑历史文化街区",
+    "东南邑·和阳里",
+    "东南邑·招商中心",
+    "东南邑丝路广场",
+    "东南邑地面停车场",
+    "东南邑地面停车场(出入口)"
+   ],
+   "dishes": [],
+   "price_hints": [
+    "💰0"
+   ],
+   "conditions": [
+    "天气好的话可以去逛逛"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "城墙",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "大同古城南城墙",
+    "大同古城墙",
+    "北城墙",
+    "大同城墙遗址",
+    "城墙带状公园-大同东城墙",
+    "大同古城西城墙口袋公园"
+   ],
+   "dishes": [],
+   "price_hints": [
+    "💰0"
+   ],
+   "conditions": [
+    "古城西门出来就可以登城墙"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 1,
+   "uncertain": []
+  },
+  {
+   "name": "恒山",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "恒山",
+   "poi_addr": "浑源县浑源县",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [
+    "💰门票45/人"
+   ],
+   "conditions": [
+    "摆渡车到恒山登山口 💰0 先在悬空寺停车场等车，坐到恒山检票口，再换一辆到登山口",
+    "担心赶不上去应县木塔的车"
+   ],
+   "not_recommended": false,
+   "evidence_total": 3,
+   "evidence_verified": 3,
+   "evidence_from_image": 1,
+   "uncertain": []
+  },
+  {
+   "name": "凯鸽酒楼",
+   "branch": "操场城店",
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "街电(凯鸽酒楼操场城店)",
+   "poi_addr": "平城区操场城西街22号",
+   "candidates": [],
+   "dishes": [
+    "烤骨头",
+    "茄子莜面"
+   ],
+   "price_hints": [
+    "💰人均60"
+   ],
+   "conditions": [
+    "可点半份"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 1,
+   "uncertain": [
+    "图片10 未写明店名，正文推荐凯鸽酒楼的烤骨头，图片「请你吃肉/大骨头」是否对应凯鸽酒楼无法确证"
+   ]
+  },
+  {
+   "name": "北京北",
+   "branch": null,
+   "category": "transport",
+   "city": "北京",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "北京北站",
+    "北京北站(高铁进站口)",
+    "北京北站落客区",
+    "北京北站(1号检票口)",
+    "北京北站(2号检票口)",
+    "北京北站(验票进站)"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "周六 08:20-10:06 北京北→大同南"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "大同古城站",
+   "branch": null,
+   "category": "transport",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "大同古城",
+    "晋游宝景区直通车大同古城站"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "酒店打车到大同古城站→恒山游客中心 景区直通车💰39/人"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "恒山游客中心",
+   "branch": null,
+   "category": "transport",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "恒山游客中心(何以悬空寺检票处)",
+    "北岳恒山游客中心A区",
+    "北岳恒山游客中心A区停车场",
+    "恒山游客中心(公交站)",
+    "北岳恒山游客中心C区停车场",
+    "北岳恒山游客中心A1停车区"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "大同古城站→恒山游客中心 景区直通车💰39/人",
+    "恒山游客中心→应县木塔 直通车💰29/人",
+    "摆渡车回恒山游客中心 💰0"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "北京—大同高铁",
+   "branch": null,
+   "category": "transport",
+   "city": null,
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "从北京到大同只需要一个半小时",
+    "比日常上班还要轻松"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "笔记涉及多个城市（北京、大同），该地点属于哪个城市待确认",
+    "地点名称未在原文/图片文字中逐字出现，可能是模型改写或补全"
+   ]
+  },
+  {
+   "name": "平遥古城",
+   "branch": null,
+   "category": "attraction",
+   "city": "晋中市",
+   "notes": 1,
+   "match": "matched",
+   "poi": "平遥古城",
+   "poi_addr": "平遥县古城街道",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "作者原以为平遥古城住里面方便"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "笔记涉及多个城市（北京、大同），该地点属于哪个城市待确认",
+    "仅作为对比提及，未实际到访"
+   ]
+  },
+  {
+   "name": "刘姥姥豆面老号",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "当地出租车司机推荐"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "喜晋道",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "喜晋道·面馆(大同华严寺店)",
+    "喜晋道·面馆(凯德世家店)",
+    "喜晋道面馆(绿地缤纷汇店)",
+    "喜晋道·面馆(大同御锦源店)",
+    "喜晋道面馆(百盛店)",
+    "喜晋道酒家(暂停营业)"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "未提及具体分店、菜品和价格"
+   ]
+  },
+  {
+   "name": "369",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "紫泥369粗粮季(四牌楼店)",
+    "紫泥369粗粮季(西环路店)",
+    "紫泥369粗粮季(南环店)(装修中)",
+    "369超市",
+    "369地摊火锅",
+    "369家常菜"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "排队人都超级多",
+    "很多家是在室外排队"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "店名仅写作“369”，未写全称或分店",
+    "作者未实际到店，仅提及排队情况"
+   ]
+  },
+  {
+   "name": "花园大饭店",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "大同市花园大饭店",
+    "花园大饭店餐厅",
+    "花园大饭店停车场(出入口)",
+    "花园大饭店停车场",
+    "花园大饭店B座"
+   ],
+   "dishes": [
+    "狮子头"
+   ],
+   "price_hints": [],
+   "conditions": [
+    "排队很多",
+    "接受拼桌的话比较快",
+    "狮子头是最后一份"
+   ],
+   "not_recommended": true,
+   "evidence_total": 3,
+   "evidence_verified": 3,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "“其他的都不好吃”仅代表作者个人口味"
+   ]
+  },
+  {
+   "name": "大同古城内民宿（未具名）",
+   "branch": null,
+   "category": "hotel",
+   "city": "大同",
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "古城里面好多民宿在建，选不好的话周围都是工地",
+    "作者所住民宿电动车租赁半天收40元，不推荐"
+   ],
+   "not_recommended": true,
+   "evidence_total": 3,
+   "evidence_verified": 3,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "民宿名称未在文中给出",
+    "地点名称未在原文/图片文字中逐字出现，可能是模型改写或补全"
+   ]
+  },
+  {
+   "name": "大同温德姆至尊豪廷酒店",
+   "branch": null,
+   "category": "hotel",
+   "city": "大同",
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "迷你吧免费",
+    "早餐巨丰富还有牛排"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 1,
+   "uncertain": []
+  },
+  {
+   "name": "新升刀削",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "unmatched",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "龍聚祥烧麦馆",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "龍聚祥烧麦馆(西京店)",
+    "龍聚祥烧麦馆(万达店)",
+    "龍聚祥烧麦馆大同宴(石窟店)"
+   ],
+   "dishes": [
+    "羊肉和牛肉两种烧麦",
+    "老大同过油肉",
+    "黄米凉糕"
+   ],
+   "price_hints": [],
+   "conditions": [
+    "晚饭是外卖"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "原文写作“羊肉和牛肉两种烧麦”，未拆分具体菜名",
+    "“黄米凉糕”在图片18中也出现，图片18整体菜品归属无法确认"
+   ]
+  },
+  {
+   "name": "佛小伴概念店",
+   "branch": null,
+   "category": "other",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "佛小伴概念店",
+   "poi_addr": "平城区鼓楼西街12号",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "距凤临阁步行300m"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "凯鸽酒楼",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "凯鸽酒楼(华北星城店)",
+    "凯鸽酒楼(大同操场城街店)",
+    "凯鸽酒楼(水泉湾店)",
+    "凯鸽酒楼(大同振兴街店)",
+    "凯鸽酒楼(云冈区店)",
+    "凯鸽酒楼(恒安新区店)"
+   ],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "好多菜可以点半份"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": [
+    "图片15菜品（风沙鸡、招牌茄子、烤骨头、萝卜炖牛腩、牛角包、稻香鱼）未标注店名，无法确认属于凯鸽酒楼"
+   ]
+  },
+  {
+   "name": "净土寺",
+   "branch": null,
+   "category": "attraction",
+   "city": "应县",
+   "notes": 1,
+   "match": "matched",
+   "poi": "净土寺",
+   "poi_addr": "应县北街附近",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "出应县木塔步行500m"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "面麒麟",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "面麒麟",
+    "面麒麟(大有店)",
+    "面麒麟(华严寺店)",
+    "面麒麟(五岔路口店)",
+    "面麒麟(棚户区店)",
+    "面麒麟绿地缤纷店"
+   ],
+   "dishes": [
+    "刀削面",
+    "传统肉末刀削面",
+    "西红柿土鸡蛋炒剔尖"
+   ],
+   "price_hints": [],
+   "conditions": [],
+   "not_recommended": false,
+   "evidence_total": 3,
+   "evidence_verified": 3,
+   "evidence_from_image": 2,
+   "uncertain": [
+    "图片16同一段中混有“【顺意凉粉】…排不上隔壁的喜晋道才来的…却得到了全家的好评”等描述，OCR 行顺序可能错乱，无法确认“巨好吃/全家好评”究竟对应哪家店",
+    "图片16存在多处 ⟨低置信⟩ 行"
+   ]
+  },
+  {
+   "name": "代王府",
+   "branch": null,
+   "category": "attraction",
+   "city": "大同",
+   "notes": 1,
+   "match": "matched",
+   "poi": "代王府",
+   "poi_addr": "平城区武定街与司令部街交叉口东南240米",
+   "candidates": [],
+   "dishes": [],
+   "price_hints": [],
+   "conditions": [
+    "门票3天内可以无限次进出",
+    "有非常多的演出，最好看的是打铁花"
+   ],
+   "not_recommended": false,
+   "evidence_total": 1,
+   "evidence_verified": 1,
+   "evidence_from_image": 0,
+   "uncertain": []
+  },
+  {
+   "name": "顺意凉粉",
+   "branch": null,
+   "category": "restaurant",
+   "city": "大同",
+   "notes": 1,
+   "match": "ambiguous",
+   "poi": null,
+   "poi_addr": null,
+   "candidates": [
+    "顺意凉粉(鼓楼东街总店)",
+    "顺意凉粉(铁牛里店)",
+    "顺意凉粉(柳港园B区店)",
+    "顺意凉粉(第八档口万达大小皮巷美食城店)",
+    "顺意凉粉旗舰店",
+    "顺意凉粉二部"
+   ],
+   "dishes": [
+    "凉粉",
+    "面皮"
+   ],
+   "price_hints": [],
+   "conditions": [
+    "小朋友可以吃不辣的面皮"
+   ],
+   "not_recommended": false,
+   "evidence_total": 2,
+   "evidence_verified": 2,
+   "evidence_from_image": 1,
+   "uncertain": [
+    "图片16中“得到了全家的好评”是否指顺意凉粉无法确认（OCR 行序可能错乱）"
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "kind": "llm",
+   "name": "extract_note",
+   "calls": 4,
+   "ok": 4,
+   "total_s": 222.66,
+   "tokens_in": 11755,
+   "tokens_out": 30166
+  },
+  {
+   "kind": "tool",
+   "name": "map.search_poi",
+   "calls": 48,
+   "ok": 48,
+   "total_s": 15.72,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ ]
+}

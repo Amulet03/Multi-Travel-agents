@@ -111,9 +111,15 @@ class AMapMaps:
         self.key = key
         self._c = httpx.Client(timeout=get_settings().http_timeout_s, transport=transport)
 
+    MIN_INTERVAL_S = 0.34   # 个人开发者 Key 的并发上限约 3 次/秒：主动限速，避免被限流后退回估算
+
     def _get(self, path: str, **params: Any) -> dict:
         last = ""
         for attempt in range(3):
+            wait = self.MIN_INTERVAL_S - (time.time() - getattr(self, "_last_call", 0.0))
+            if wait > 0:
+                time.sleep(wait)
+            self._last_call = time.time()
             try:
                 r = self._c.get(self.BASE + path, params={"key": self.key, **params})
                 d = r.json()
@@ -291,10 +297,18 @@ class DataHub:
             return blank
         d = self._fx.poi_detail(poi.poi_id) if not self.maps.is_real else self.maps.poi_detail(poi.poi_id)
         if not d:
-            return blank
+            # 地图 POI 不提供营业时间、票价、预约规则：这些保持未知。只按 POI 类型推断是否室内，并标明是推断。
+            t = poi.type or ""
+            indoor = True if any(k in t for k in ("餐饮", "博物馆", "美术馆", "展览馆", "科技馆", "图书馆", "购物", "住宿")) else (
+                False if any(k in t for k in ("公园", "广场", "旅游景点", "风景名胜相关")) else None)
+            if indoor is None:
+                return blank
+            return {**blank, "indoor": indoor, "source": f"室内/室外按地图类型（{t.split(';')[-1]}）推断，未经核实"}
         return {**blank, **{k: d.get(k) for k in blank if k in d}, "status": "demo", "source": "固定演示数据（未经官方核验）"}
 
     def route(self, a: tuple[float, float], b: tuple[float, float], mode: Optional[str] = None) -> Transit:
+        if (a[0], a[1]) > (b[0], b[1]):      # 往返按同一段路处理，真实算路的请求量减半
+            a, b = b, a
         k = (round(a[0], 5), round(a[1], 5), round(b[0], 5), round(b[1], 5), mode)
         if k in self._route_cache:
             return self._route_cache[k]
@@ -348,7 +362,7 @@ class DataHub:
                                            source="固定演示数据（虚构酒店与演示价，非真实房价）"))
             return out
         center = self.city_center(city)
-        for poi in self.search_poi(city, "酒店", "hotel")[:3]:
+        for poi in [x for x in self.search_poi(city, "酒店", "hotel") if "住宿" in x.type][:3]:
             out.append(HotelChoice(place_id=poi.poi_id, name=poi.name, lat=poi.lat, lng=poi.lng, nightly_price=None, price_status="unverified",
                                    laundry="unknown", laundry_note="洗烘条件未知", source="高德 POI（只有位置，没有指定日期的房价）"))
         return out
@@ -381,6 +395,13 @@ class DataHub:
 
     def station(self, city: str) -> Optional[POI]:
         for p in load_fixture()["cities"].get(city, {}).get("pois", []):
+            if p["category"] == "transport" and self.maps.is_real:   # 真实模式：用地图上的真实坐标
+                try:
+                    hit = next((x for x in self.search_poi(city, p["name"]) if "火车站" in x.type or x.name == p["name"]), None)
+                    if hit:
+                        return hit
+                except Exception:
+                    pass
             if p["category"] == "transport":
                 return POI(poi_id=p["poi_id"], name=p["name"], city=city, lat=p["lat"], lng=p["lng"], type="transport", provider="fixture(演示数据)")
         return None

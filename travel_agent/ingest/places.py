@@ -68,11 +68,12 @@ def merge_extraction(existing: list[CandidatePlace], note: NoteRecord, ext: Note
         name, branch = split_branch(ex.name, ex.branch)
         if not name:
             continue
-        city = ex.city or default_city
+        city = (ex.city or default_city or "").rstrip("市") or None
         hit = next((p for p in places if _same_place(p, name, branch, city, ex.category)), None)
         if hit is None:
             hit = CandidatePlace(name=name, category=ex.category, city=city, branch=branch)
             if not city and len(ext.cities) > 1:
+                hit.city_candidates = list(ext.cities)
                 hit.uncertain.append(f"笔记涉及多个城市（{'、'.join(ext.cities)}），该地点属于哪个城市待确认")
             places.append(hit)
         if any(s.note_key == note.note_key for s in hit.sources):
@@ -82,38 +83,88 @@ def merge_extraction(existing: list[CandidatePlace], note: NoteRecord, ext: Note
     return places, touched
 
 
-def _score(place: CandidatePlace, poi: POI) -> int:
-    """名称匹配强度：3=名称+分店都吻合，2=名称完全吻合，1=包含关系，0=不相关。"""
+JUNK_WORDS = ("停车", "公交站", "地铁站", "洗手间", "卫生间", "出入口", "入口)", "(入口", "大堂", "落客区", "检票处", "售票处", "游客服务中心",
+              "游客中心", "文创", "充电", "招商中心")
+JUNK_TYPES = ("交通设施服务", "公共设施", "通行设施", "道路附属设施", "生活服务;共享设备", "汽车服务", "金融保险服务")
+NEED_TYPE = {"restaurant": "餐饮", "hotel": "住宿"}
+
+
+def plausible(place: CandidatePlace, poi: POI) -> bool:
+    """地图返回的结果里混有停车场、公交站、充电宝网点等：按 POI 类型和名称过滤掉明显不是目标的。"""
+    if place.category == "transport":
+        return True
+    if any(w in poi.name for w in JUNK_WORDS) and not any(w in place.name for w in JUNK_WORDS):
+        return False
+    if ";" not in poi.type:          # 固定演示数据等没有高德类型体系的来源
+        return True
+    if poi.type.startswith(JUNK_TYPES):
+        return False
+    need = NEED_TYPE.get(place.category)
+    return need in poi.type if need else True
+
+
+def _char_sim(a: str, b: str) -> float:
+    """字符集合相似度：能对上“刘姥姥豆面老号 / 豆面老号刘姥姥”“善化寺 / 善化古寺”这类写法差异。"""
+    sa, sb = set(a), set(b)
+    return len(sa & sb) / len(sa | sb) if sa and sb else 0.0
+
+
+def _score(place: CandidatePlace, poi: POI) -> float:
+    """名称匹配强度：3=名称+分店吻合；2=名称完全一致；1.5=名称写法略有不同；1=包含关系；0=不相关。子地点（“A-B”）降权。"""
     pname, pbranch = split_branch(poi.name, None)
-    n, pn = norm_name(place.name), norm_name(pname)
+    child = "-" in pname or "·" in pname
+    base = pname.split("-")[0].split("·")[0] if child else pname
+    n, pn = norm_name(place.name), norm_name(base)
     if not n or not pn:
         return 0
     name_eq = n == pn
     name_in = n in norm_name(poi.name) or pn in n
+    fuzzy = _char_sim(n, pn) >= 0.7
+    penalty = 0.6 if child else 1.0
     if place.branch:
         b = norm_name(place.branch)
-        if b and (b in norm_name(poi.name) or (pbranch and norm_name(pbranch) == b)):
-            return 3 if (name_eq or name_in) else 0
-        return 0 if (pbranch and name_eq) else (1 if name_in else 0)
+        core = b[:-1] if b.endswith("店") and len(b) > 2 else b
+        if core and (core in norm_name(poi.name)):
+            return 3 * penalty if (name_eq or name_in or fuzzy) else 0
+        return 0 if (pbranch and (name_eq or fuzzy)) else (1 if name_in else 0)
     if name_eq:
-        return 2
-    return 1 if name_in else 0
+        return 2 * penalty
+    if fuzzy:
+        return 1.5 * penalty
+    return 1 * penalty if name_in else 0
+
+
+def _search_cities(place: CandidatePlace) -> list[Optional[str]]:
+    if place.city:
+        return [place.city]
+    return list(place.city_candidates)      # 城市未知：只在笔记涉及的城市里找，绝不做全国搜索
 
 
 def match_place(place: CandidatePlace, hub: DataHub) -> CandidatePlace:
     """用 城市 + 名称 + 分店/地址线索 匹配地图 POI。"""
     if place.match_status == "user_selected":
         return place
-    kw = place.name + (place.branch or "")
+    cities = _search_cities(place)
+    if not cities:
+        place.match_status, place.poi, place.poi_candidates = "unmatched", None, []
+        place.match_note = "笔记没有写明这个地点在哪个城市，无法在地图上查找（可手动补充城市）"
+        return place
+    cands: list[POI] = []
     try:
-        cands = hub.search_poi(place.city, kw, place.category) or (hub.search_poi(place.city, place.name, place.category) if place.branch else [])
+        for c in cities:
+            found = hub.search_poi(c, place.name + (place.branch or ""), place.category)
+            if place.branch and not any(_score(place, x) > 0 and plausible(place, x) for x in found):
+                found += hub.search_poi(c, place.name, place.category)
+            cands += found
     except Exception as e:
         place.match_status, place.match_note = "unmatched", f"地图查询失败：{e}"
         return place
+    seen: set[str] = set()
+    cands = [c for c in cands if plausible(place, c) and not (c.poi_id in seen or seen.add(c.poi_id))]
     scored = sorted(((s, c) for c in cands if (s := _score(place, c)) > 0), key=lambda x: -x[0])
     if place.address_hint and len(scored) > 1:
         hint = norm_name(place.address_hint)
-        narrowed = [(s, c) for s, c in scored if hint and (hint in norm_name(c.address + c.district) or norm_name(c.address) in hint and c.address)]
+        narrowed = [(s, c) for s, c in scored if hint and (hint in norm_name(c.address + c.district) or (c.address and norm_name(c.address) in hint))]
         if narrowed:
             scored = narrowed
     if not scored:
@@ -122,17 +173,19 @@ def match_place(place: CandidatePlace, hub: DataHub) -> CandidatePlace:
         return place
     top = scored[0][0]
     best = [c for s, c in scored if s == top]
-    if len(best) == 1 and (top >= 2 or len(scored) == 1):
-        place.match_status, place.poi, place.poi_candidates = "matched", best[0], []
-        place.city = place.city or best[0].city
-        place.match_note = "名称与分店均吻合" if top == 3 else "名称吻合且候选唯一"
-        if place.branch is None and "(" in best[0].name:
+    if len(best) == 1 and top >= 1.5:
+        poi = best[0]
+        place.match_status, place.poi, place.poi_candidates = "matched", poi, []
+        place.match_note = "名称与分店均吻合" if top >= 3 else ("名称吻合且候选唯一" if top >= 2 else f"名称写法与地图略有不同（地图：{poi.name}），请留意是否同一处")
+        if place.branch is None and "(" in poi.name:
             place.match_note += "；笔记未写分店，地图中只找到这一家"
     else:
         place.match_status, place.poi = "ambiguous", None
         place.poi_candidates = [c for _, c in scored][:6]
-        place.match_note = ("笔记没有写明分店，地图中有多家同名店，请选择" if not place.branch
-                            else "找到多个可能的地点，请选择")
+        place.match_note = ("笔记没有写明分店，地图中有多家同名店，请选择" if (not place.branch and top >= 2)
+                            else "地图上有多个可能的地点，请选择")
+    if place.poi is not None and place.poi.city:
+        place.city = place.poi.city.rstrip("市")      # 以地图为准（如应县木塔在朔州而不是大同）
     return place
 
 
@@ -144,7 +197,7 @@ def choose_poi(place: CandidatePlace, poi_id: str) -> CandidatePlace:
     place.poi_candidates = []
     _, b = split_branch(poi.name, None)
     place.branch = place.branch or b
-    place.city = place.city or poi.city
+    place.city = (poi.city or place.city or "").rstrip("市") or None
     return place
 
 
@@ -186,3 +239,22 @@ def integrate_note(store: Store, hub: DataHub, trip_id: str, note: NoteRecord, e
     for p in places:
         store.save_place(trip_id, p)
     return places
+
+
+def rebuild_places(store: Store, hub: DataHub, user_id: str, trip_id: str) -> list[CandidatePlace]:
+    """用已保存的提取结果重新合并与匹配（不重新获取、不重新调用模型）。保留用户已做的“必去/可选/不去”标记。"""
+    old = store.get_places(trip_id)
+    prio = {(norm_name(p.name), norm_name(p.branch or "")): p.priority for p in old if p.priority != "unset"}
+    for p in old:
+        store.delete_place(p.place_id)
+    for note in store.trip_notes(user_id, trip_id):
+        ext = store.get_extraction(user_id, note.note_key)
+        if ext:
+            integrate_note(store, hub, trip_id, note, ext["extraction"])
+    out = store.get_places(trip_id)
+    for p in out:
+        k = (norm_name(p.name), norm_name(p.branch or ""))
+        if k in prio:
+            p.priority = prio[k]
+            store.save_place(trip_id, p)
+    return out
