@@ -1,0 +1,973 @@
+{
+ "_meta": {
+  "note": "固定演示数据：坐标为近似值，营业时间/票价/房价/城际交通均为演示用假设，未经地图或官方核验。真实模式下由高德与官方信息替换。",
+  "status": "demo",
+  "compiled": "2026-11-27"
+ },
+ "cities": {
+  "大同": {
+   "timezone": "Asia/Shanghai",
+   "center": [
+    40.09,
+    113.299
+   ],
+   "intercity": {
+    "北京": {
+     "mode": "高铁",
+     "hours_one_way": 2.0,
+     "cost_one_way": 150
+    }
+   },
+   "pois": [
+    {
+     "poi_id": "dt_yungang",
+     "name": "云冈石窟",
+     "category": "attraction",
+     "lat": 40.1102,
+     "lng": 113.1326,
+     "address": "云冈区云冈镇",
+     "district": "",
+     "indoor": false,
+     "duration_min": 180,
+     "ticket": 120,
+     "open": "08:30",
+     "close": "17:30",
+     "booking": {
+      "required": true,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：实名预约，分时段入园"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [
+      "云冈"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_huayan",
+     "name": "华严寺",
+     "category": "attraction",
+     "lat": 40.0933,
+     "lng": 113.2916,
+     "address": "平城区下寺坡街",
+     "district": "",
+     "indoor": false,
+     "duration_min": 75,
+     "ticket": 50,
+     "open": "08:30",
+     "close": "18:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：可现场购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_jiulongbi",
+     "name": "九龙壁",
+     "category": "attraction",
+     "lat": 40.0949,
+     "lng": 113.3026,
+     "address": "平城区和阳街",
+     "district": "",
+     "indoor": false,
+     "duration_min": 20,
+     "ticket": 10,
+     "open": "08:30",
+     "close": "18:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_shanhua",
+     "name": "善化寺",
+     "category": "attraction",
+     "lat": 40.0858,
+     "lng": 113.2955,
+     "address": "平城区南寺街",
+     "district": "",
+     "indoor": false,
+     "duration_min": 60,
+     "ticket": 40,
+     "open": "08:30",
+     "close": "17:30",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：可现场购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_wall",
+     "name": "大同古城墙",
+     "category": "attraction",
+     "lat": 40.0835,
+     "lng": 113.299,
+     "address": "平城区永泰门",
+     "district": "",
+     "indoor": false,
+     "duration_min": 90,
+     "ticket": 30,
+     "open": "08:00",
+     "close": "21:30",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [
+      "古城墙",
+      "永泰门"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_museum",
+     "name": "大同市博物馆",
+     "category": "attraction",
+     "lat": 40.0813,
+     "lng": 113.3655,
+     "address": "平城区太和路",
+     "district": "",
+     "indoor": true,
+     "duration_min": 120,
+     "ticket": 0,
+     "open": "09:00",
+     "close": "17:00",
+     "booking": {
+      "required": true,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：免费，需提前预约；周一闭馆"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [
+      "大同博物馆"
+     ],
+     "closed_weekdays": [
+      0
+     ]
+    },
+    {
+     "poi_id": "dt_daiwangfu",
+     "name": "代王府",
+     "category": "attraction",
+     "lat": 40.096,
+     "lng": 113.304,
+     "address": "平城区和阳街",
+     "district": "",
+     "indoor": false,
+     "duration_min": 75,
+     "ticket": 60,
+     "open": "09:00",
+     "close": "18:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：可现场购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_fahua",
+     "name": "法华寺",
+     "category": "attraction",
+     "lat": 40.0925,
+     "lng": 113.306,
+     "address": "平城区和阳街",
+     "district": "",
+     "indoor": false,
+     "duration_min": 30,
+     "ticket": 0,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_gulou",
+     "name": "鼓楼东街夜市",
+     "category": "attraction",
+     "lat": 40.09,
+     "lng": 113.2995,
+     "address": "平城区鼓楼东街",
+     "district": "",
+     "indoor": false,
+     "duration_min": 60,
+     "ticket": 0,
+     "open": "17:00",
+     "close": "23:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [
+      "鼓楼",
+      "鼓楼东街"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_meishuguan",
+     "name": "大同美术馆",
+     "category": "attraction",
+     "lat": 40.079,
+     "lng": 113.369,
+     "address": "平城区太和路",
+     "district": "",
+     "indoor": true,
+     "duration_min": 90,
+     "ticket": 0,
+     "open": "09:00",
+     "close": "17:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：免费，现场登记"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [
+      0
+     ]
+    },
+    {
+     "poi_id": "dt_fenglinge",
+     "name": "凤临阁",
+     "category": "restaurant",
+     "lat": 40.0903,
+     "lng": 113.3003,
+     "address": "平城区鼓楼东街",
+     "district": "",
+     "indoor": true,
+     "duration_min": 75,
+     "ticket": null,
+     "open": "11:00",
+     "close": "21:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：饭点需取号排队"
+     },
+     "avg_meal_cost": 90,
+     "spicy": false,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_longjuxiang",
+     "name": "龙聚祥(古城店)",
+     "category": "restaurant",
+     "lat": 40.0915,
+     "lng": 113.296,
+     "address": "平城区华严街",
+     "district": "",
+     "indoor": true,
+     "duration_min": 60,
+     "ticket": null,
+     "open": "10:30",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 70,
+     "spicy": false,
+     "aliases": [
+      "龙聚祥"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_dfxm_yz",
+     "name": "东方削面(迎泽街店)",
+     "category": "restaurant",
+     "lat": 40.076,
+     "lng": 113.289,
+     "address": "平城区迎泽街",
+     "district": "",
+     "indoor": true,
+     "duration_min": 40,
+     "ticket": null,
+     "open": "06:30",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 30,
+     "spicy": false,
+     "aliases": [
+      "东方削面"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_dfxm_gc",
+     "name": "东方削面(古城店)",
+     "category": "restaurant",
+     "lat": 40.089,
+     "lng": 113.301,
+     "address": "平城区鼓楼东街",
+     "district": "",
+     "indoor": true,
+     "duration_min": 40,
+     "ticket": null,
+     "open": "06:30",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 30,
+     "spicy": false,
+     "aliases": [
+      "东方削面"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_dfxm_wd",
+     "name": "东方削面(魏都大道店)",
+     "category": "restaurant",
+     "lat": 40.07,
+     "lng": 113.305,
+     "address": "平城区魏都大道",
+     "district": "",
+     "indoor": true,
+     "duration_min": 40,
+     "ticket": null,
+     "open": "06:30",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 30,
+     "spicy": false,
+     "aliases": [
+      "东方削面"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_kaige",
+     "name": "凯鸽酒楼",
+     "category": "restaurant",
+     "lat": 40.082,
+     "lng": 113.292,
+     "address": "平城区新建南路",
+     "district": "",
+     "indoor": true,
+     "duration_min": 70,
+     "ticket": null,
+     "open": "11:00",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 60,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_malatutou",
+     "name": "老街麻辣兔头",
+     "category": "restaurant",
+     "lat": 40.088,
+     "lng": 113.298,
+     "address": "平城区大北街",
+     "district": "",
+     "indoor": true,
+     "duration_min": 45,
+     "ticket": null,
+     "open": "16:00",
+     "close": "23:00",
+     "booking": null,
+     "avg_meal_cost": 50,
+     "spicy": true,
+     "aliases": [
+      "麻辣兔头"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_south_station",
+     "name": "大同南站",
+     "category": "transport",
+     "lat": 40.006,
+     "lng": 113.353,
+     "address": "云州区",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "dt_h1",
+     "name": "演示酒店·古城东街店",
+     "category": "hotel",
+     "lat": 40.0898,
+     "lng": 113.3035,
+     "address": "平城区鼓楼东街（虚构演示酒店）",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [],
+     "nightly_price": 360,
+     "laundry": "self_service_verified"
+    },
+    {
+     "poi_id": "dt_h2",
+     "name": "演示酒店·南站店",
+     "category": "hotel",
+     "lat": 40.012,
+     "lng": 113.349,
+     "address": "云州区（虚构演示酒店）",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [],
+     "nightly_price": 260,
+     "laundry": "service_only"
+    },
+    {
+     "poi_id": "dt_h3",
+     "name": "演示酒店·城墙景观店",
+     "category": "hotel",
+     "lat": 40.0842,
+     "lng": 113.3005,
+     "address": "平城区永泰门（虚构演示酒店）",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [],
+     "nightly_price": 520,
+     "laundry": "unknown"
+    }
+   ]
+  },
+  "天津": {
+   "timezone": "Asia/Shanghai",
+   "center": [
+    39.125,
+    117.2
+   ],
+   "intercity": {
+    "北京": {
+     "mode": "城际高铁",
+     "hours_one_way": 0.6,
+     "cost_one_way": 55
+    }
+   },
+   "pois": [
+    {
+     "poi_id": "tj_wudadao",
+     "name": "五大道",
+     "category": "attraction",
+     "lat": 39.1105,
+     "lng": 117.201,
+     "address": "和平区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 120,
+     "ticket": 0,
+     "open": null,
+     "close": null,
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_yishi",
+     "name": "意式风情区",
+     "category": "attraction",
+     "lat": 39.1357,
+     "lng": 117.2,
+     "address": "河北区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 75,
+     "ticket": 0,
+     "open": null,
+     "close": null,
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [
+      "意风区"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_guwenhua",
+     "name": "古文化街",
+     "category": "attraction",
+     "lat": 39.144,
+     "lng": 117.189,
+     "address": "南开区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 75,
+     "ticket": 0,
+     "open": "09:00",
+     "close": "18:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_eye",
+     "name": "天津之眼",
+     "category": "attraction",
+     "lat": 39.1535,
+     "lng": 117.188,
+     "address": "红桥区",
+     "district": "",
+     "indoor": true,
+     "duration_min": 60,
+     "ticket": 70,
+     "open": "09:30",
+     "close": "21:30",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：周末建议提前购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [
+      0
+     ]
+    },
+    {
+     "poi_id": "tj_cifangzi",
+     "name": "瓷房子",
+     "category": "attraction",
+     "lat": 39.117,
+     "lng": 117.204,
+     "address": "和平区赤峰道",
+     "district": "",
+     "indoor": true,
+     "duration_min": 40,
+     "ticket": 50,
+     "open": "09:00",
+     "close": "18:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：可现场购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_museum",
+     "name": "天津博物馆",
+     "category": "attraction",
+     "lat": 39.084,
+     "lng": 117.211,
+     "address": "河西区",
+     "district": "",
+     "indoor": true,
+     "duration_min": 120,
+     "ticket": 0,
+     "open": "09:00",
+     "close": "16:30",
+     "booking": {
+      "required": true,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：免费，需提前预约；周一闭馆"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [
+      0
+     ]
+    },
+    {
+     "poi_id": "tj_goubuli",
+     "name": "狗不理(山东路总店)",
+     "category": "restaurant",
+     "lat": 39.125,
+     "lng": 117.192,
+     "address": "和平区山东路",
+     "district": "",
+     "indoor": true,
+     "duration_min": 60,
+     "ticket": null,
+     "open": "10:30",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 110,
+     "spicy": false,
+     "aliases": [
+      "狗不理"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_erduoyan",
+     "name": "耳朵眼炸糕(北门外店)",
+     "category": "restaurant",
+     "lat": 39.146,
+     "lng": 117.183,
+     "address": "红桥区",
+     "district": "",
+     "indoor": true,
+     "duration_min": 20,
+     "ticket": null,
+     "open": "07:00",
+     "close": "19:00",
+     "booking": null,
+     "avg_meal_cost": 15,
+     "spicy": false,
+     "aliases": [
+      "耳朵眼炸糕"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_station",
+     "name": "天津站",
+     "category": "transport",
+     "lat": 39.1345,
+     "lng": 117.21,
+     "address": "河北区",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "tj_h1",
+     "name": "演示酒店·和平路店",
+     "category": "hotel",
+     "lat": 39.123,
+     "lng": 117.198,
+     "address": "和平区（虚构演示酒店）",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [],
+     "nightly_price": 380,
+     "laundry": "unknown"
+    }
+   ]
+  },
+  "洛阳": {
+   "timezone": "Asia/Shanghai",
+   "center": [
+    34.67,
+    112.46
+   ],
+   "intercity": {
+    "北京": {
+     "mode": "高铁",
+     "hours_one_way": 4.0,
+     "cost_one_way": 370
+    }
+   },
+   "pois": [
+    {
+     "poi_id": "ly_longmen",
+     "name": "龙门石窟",
+     "category": "attraction",
+     "lat": 34.555,
+     "lng": 112.47,
+     "address": "洛龙区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 210,
+     "ticket": 90,
+     "open": "08:00",
+     "close": "18:00",
+     "booking": {
+      "required": true,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：实名预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_baimasi",
+     "name": "白马寺",
+     "category": "attraction",
+     "lat": 34.723,
+     "lng": 112.599,
+     "address": "洛龙区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 120,
+     "ticket": 35,
+     "open": "08:00",
+     "close": "17:30",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：可现场购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_museum",
+     "name": "洛阳博物馆",
+     "category": "attraction",
+     "lat": 34.643,
+     "lng": 112.444,
+     "address": "洛龙区",
+     "district": "",
+     "indoor": true,
+     "duration_min": 120,
+     "ticket": 0,
+     "open": "09:00",
+     "close": "17:00",
+     "booking": {
+      "required": true,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：免费，需提前预约；周一闭馆"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [
+      0
+     ]
+    },
+    {
+     "poi_id": "ly_luoyi",
+     "name": "洛邑古城",
+     "category": "attraction",
+     "lat": 34.68,
+     "lng": 112.478,
+     "address": "老城区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 120,
+     "ticket": 0,
+     "open": "09:00",
+     "close": "22:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_yingtianmen",
+     "name": "应天门",
+     "category": "attraction",
+     "lat": 34.673,
+     "lng": 112.447,
+     "address": "西工区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 60,
+     "ticket": 60,
+     "open": "09:00",
+     "close": "22:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "演示规则：可现场购票"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_shizijie",
+     "name": "老城十字街",
+     "category": "attraction",
+     "lat": 34.683,
+     "lng": 112.48,
+     "address": "老城区",
+     "district": "",
+     "indoor": false,
+     "duration_min": 60,
+     "ticket": 0,
+     "open": "17:00",
+     "close": "23:00",
+     "booking": {
+      "required": false,
+      "entry": "官方微信公众号/小程序（演示条目，未附链接；请以景区官方发布为准）",
+      "rule": "无需预约"
+     },
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_zhenbutong",
+     "name": "真不同(老城店)",
+     "category": "restaurant",
+     "lat": 34.685,
+     "lng": 112.47,
+     "address": "老城区中州东路",
+     "district": "",
+     "indoor": true,
+     "duration_min": 70,
+     "ticket": null,
+     "open": "11:00",
+     "close": "21:00",
+     "booking": null,
+     "avg_meal_cost": 90,
+     "spicy": false,
+     "aliases": [
+      "真不同",
+      "真不同水席"
+     ],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_station",
+     "name": "洛阳龙门站",
+     "category": "transport",
+     "lat": 34.599,
+     "lng": 112.459,
+     "address": "洛龙区",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": []
+    },
+    {
+     "poi_id": "ly_h1",
+     "name": "演示酒店·老城店",
+     "category": "hotel",
+     "lat": 34.682,
+     "lng": 112.476,
+     "address": "老城区（虚构演示酒店）",
+     "district": "",
+     "indoor": true,
+     "duration_min": null,
+     "ticket": null,
+     "open": null,
+     "close": null,
+     "booking": null,
+     "avg_meal_cost": null,
+     "spicy": null,
+     "aliases": [],
+     "closed_weekdays": [],
+     "nightly_price": 300,
+     "laundry": "unknown"
+    }
+   ]
+  }
+ },
+ "weather_scenarios": {
+  "default": {
+   "condition": "晴",
+   "temp_min": -8,
+   "temp_max": 3,
+   "precip_prob": 10,
+   "wind": "西北风3级"
+  },
+  "rain_morning": {
+   "condition": "上午雨夹雪，午后转阴",
+   "temp_min": -6,
+   "temp_max": 1,
+   "precip_prob": 85,
+   "wet_parts": [
+    "morning"
+   ],
+   "wind": "北风4级"
+  }
+ }
+}

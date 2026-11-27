@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+# 配置与私人数据：不提交密钥、登录状态、导入的笔记与行程
+.env
+data/
+*.db
+*.db-journal
+# 真实笔记的正文与图片（版权与隐私）：只保留链接、统计与人工标注
+eval/real_samples/
+.streamlit/secrets.toml

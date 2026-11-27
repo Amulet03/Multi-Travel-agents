@@ -1,0 +1,5 @@
+{
+ "task": "extract_note",
+ "source": "人工编写的演示提取结果（非模型输出）",
+ "output": "{\"cities\":[\"大同\"],\"places\":[{\"name\":\"东方削面\",\"category\":\"restaurant\",\"city\":null,\"branch\":\"迎泽街店\",\"address_hint\":null,\"dishes\":[{\"name\":\"面\",\"price_hint\":\"30元\"}],\"price_hint\":\"一碗面30元\",\"season_hint\":null,\"time_hint\":null,\"duration_hint\":null,\"conditions\":[],\"sentiment\":\"recommended\",\"evidence\":[{\"source\":\"body\",\"image_index\":null,\"quote\":\"东方削面(迎泽街店)离云冈石窟回城的路上不远\",\"verified\":null}],\"uncertain\":[]},{\"name\":\"凤临阁\",\"category\":\"restaurant\",\"city\":null,\"branch\":null,\"address_hint\":null,\"dishes\":[{\"name\":\"烧麦\",\"price_hint\":null}],\"price_hint\":null,\"season_hint\":null,\"time_hint\":\"晚上\",\"duration_hint\":null,\"conditions\":[],\"sentiment\":\"recommended\",\"evidence\":[{\"source\":\"body\",\"image_index\":null,\"quote\":\"晚上又去了凤临阁，烧麦确实好吃\",\"verified\":null}],\"uncertain\":[]}],\"pending\":[]}"
+}

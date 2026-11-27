@@ -1,0 +1,5 @@
+{
+ "task": "extract_note",
+ "source": "人工编写的演示提取结果（非模型输出）",
+ "output": "{\"cities\":[\"大同\"],\"places\":[{\"name\":\"凤临阁\",\"category\":\"restaurant\",\"city\":null,\"branch\":null,\"address_hint\":null,\"dishes\":[{\"name\":\"百花烧麦\",\"price_hint\":null}],\"price_hint\":\"人均90左右\",\"season_hint\":null,\"time_hint\":null,\"duration_hint\":null,\"conditions\":[\"饭点要取号排队\"],\"sentiment\":\"recommended\",\"evidence\":[{\"source\":\"body\",\"image_index\":null,\"quote\":\"凤临阁：百花烧麦必点，人均90左右\",\"verified\":null}],\"uncertain\":[]},{\"name\":\"东方削面\",\"category\":\"restaurant\",\"city\":null,\"branch\":null,\"address_hint\":null,\"dishes\":[{\"name\":\"削面\",\"price_hint\":null}],\"price_hint\":null,\"season_hint\":null,\"time_hint\":null,\"duration_hint\":null,\"conditions\":[\"早上就开门\"],\"sentiment\":\"recommended\",\"evidence\":[{\"source\":\"body\",\"image_index\":null,\"quote\":\"东方削面：削面便宜量大\",\"verified\":null}],\"uncertain\":[]}],\"pending\":[\"正文提到“更多店看图里的清单”，图片内容未提供\"]}"
+}
