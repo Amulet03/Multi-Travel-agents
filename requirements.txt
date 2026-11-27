@@ -1,0 +1,20 @@
+# 运行依赖（版本为本项目实际测试通过的版本；Python 3.11）
+paddleocr==3.7.0
+paddlepaddle==3.3.1
+langgraph==1.2.24
+langgraph-checkpoint-sqlite==3.1.3
+streamlit==1.67.0
+APScheduler==3.11.3
+pydantic==2.14.4
+httpx==0.29.0
+pillow==13.0.0
+python-dotenv==1.2.4
+openai==3.60.0
+anthropic==2.14.0
+tzdata==2026.6
+
+# 测试
+pytest==9.2.0
+
+# 可选：scripts/screenshots.py 截图用
+# playwright
